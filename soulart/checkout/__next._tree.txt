@@ -1,0 +1,3 @@
+:HL["/soulart/_next/static/chunks/0flmq1uc35a_6.css","style"]
+:HL["/soulart/_next/static/media/Vazirmatn_Variable-s.p.3knf6dhh8xxk6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"(shop)","param":null,"prefetchHints":0,"slots":{"children":{"name":"checkout","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"6_nGM3rVUBfcDNDxjs52p"}

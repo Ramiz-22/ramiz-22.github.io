@@ -42,72 +42,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Sticky Top Navigation */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .topbar-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 1rem;
-    }
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #2563eb, #60a5fa);
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 0.95rem;
-      color: #fff;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .nav-links a {
-      color: #e2e8f0;
-      text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 8px;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .nav-links a:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-    }
-    .nav-links a.nav-cta {
-      background: #2563eb;
-      color: #fff;
-    }
-    .nav-links a.nav-cta:hover {
-      background: #1d4ed8;
-    }
-
     .container {
       max-width: 1120px;
       margin: 0 auto;
@@ -291,7 +225,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: top center;
+      object-position: center;
       display: block;
       transition: transform 0.3s ease;
     }
@@ -429,22 +363,6 @@
   </style>
 </head>
 <body>
-  <nav class="topbar" aria-label="ناوبری اصلی">
-    <div class="topbar-inner">
-      <a class="brand" href="./">
-        <span class="brand-mark">R</span>
-        <span>رامیز کریمیان</span>
-      </a>
-      <div class="nav-links">
-        <a href="#projects" class="nav-cta">مشاهده همه پروژه‌ها</a>
-        <a href="./ipek/">دموی پرده ایپک</a>
-        <a href="./factfilm-red/">فکت‌فیلم قرمز</a>
-        <a href="./birthday-reminder/">مینی‌اپ تولد</a>
-        <a href="https://github.com/Ramiz-22" target="_blank" rel="noopener">گیت‌هاب</a>
-      </div>
-    </div>
-  </nav>
-
   <div class="container">
     <header class="hero">
       <div class="hero-content">
@@ -456,11 +374,10 @@
         <div class="hero-actions">
           <a class="btn btn-white" href="#projects">دیدن ۱۰ پروژه با تصویر ←</a>
           <a class="btn btn-glass" href="https://github.com/Ramiz-22" target="_blank" rel="noopener">پروفایل GitHub</a>
-          <a class="btn btn-glass" href="mailto:ramizkarimian222@gmail.com">تماس با من</a>
         </div>
         <div class="stats">
           <div class="stat"><strong>۱۰ پروژه</strong><span>با تصویر و جزئیات</span></div>
-          <div class="stat"><strong>۴ دمو</strong><span>میزبان‌شده همین‌جا</span></div>
+          <div class="stat"><strong>۵ دمو</strong><span>میزبان‌شده همین‌جا</span></div>
           <div class="stat"><strong>۵+ سایت</strong><span>فعال و آنلاین</span></div>
         </div>
       </div>
@@ -474,9 +391,8 @@
         </div>
         <div class="filters" role="group" aria-label="فیلتر پروژه‌ها">
           <button class="filter-btn active" type="button" data-filter="all">همه (۱۰)</button>
-          <button class="filter-btn" type="button" data-filter="demo">دموی آنلاین همین‌جا (۴)</button>
+          <button class="filter-btn" type="button" data-filter="demo">دموی آنلاین همین‌جا (۵)</button>
           <button class="filter-btn" type="button" data-filter="live">سایت‌های زنده (۵)</button>
-          <button class="filter-btn" type="button" data-filter="showcase">شوکیس پروژه (۱)</button>
         </div>
       </div>
 
@@ -515,9 +431,9 @@
               <span class="tag">Payload CMS 3</span>
               <span class="tag">Tailwind CSS 4</span>
             </div>
-            <p>طراحی اختصاصی مجله سینمایی فکت‌فیلم با هویت بصری پرده مخمل قرمز، نوار پرفراژ فیلم، بخش‌های دو سطحی (تالار و کاغذ کرم) و نمایش تعاملی نماهای دسکتاپ، مقاله و موبایل.</p>
+            <p>صفحه اصلی واقعی مجله سینمایی فکت‌فیلم با هویت بصری پرده مخمل قرمز، نوار پرفراژ فیلم، بخش‌های دو سطحی (تالار و کاغذ کرم) و تصاویر واقعی فیلم‌ها.</p>
             <div class="card-actions">
-              <a class="link-btn link-primary" href="./factfilm-red/">مشاهده نمایشگاه طراحی ←</a>
+              <a class="link-btn link-primary" href="./factfilm-red/">مشاهده نسخه قرمز ←</a>
               <a class="link-btn link-secondary" href="https://factfilm.ir/" target="_blank" rel="noopener">نسخه فعلی</a>
             </div>
           </div>
@@ -674,11 +590,11 @@
         </article>
 
         <!-- 10. SoulArt -->
-        <article class="card" data-category="showcase">
-          <div class="thumb-wrap">
+        <article class="card" data-category="demo">
+          <a class="thumb-wrap" href="./soulart/">
             <img src="./assets/covers/soulart.jpg" alt="پیش‌نمایش پلتفرم فروشگاهی فول‌استک آثار هنری SoulArt">
-            <span class="status-pill pill-showcase">پلتفرم فول‌استک</span>
-          </div>
+            <span class="status-pill pill-demo">دموی آنلاین</span>
+          </a>
           <div class="card-body">
             <h3>پلتفرم فروشگاهی فول‌استک SoulArt</h3>
             <div class="tags">
@@ -690,7 +606,7 @@
             </div>
             <p>فروشگاه اینترنتی فارسی (RTL) محصولات دکوراتیو دست‌ساز با فیلتر و جستجو، انتخاب رنگ و سایز، محاسبه ارسال برای ۳۱ استان، درگاه پرداخت زیبال و پنل ادمین کامل.</p>
             <div class="card-actions">
-              <span class="link-muted">کد منبع خصوصی · آماده استقرار</span>
+              <a class="link-btn link-primary" href="./soulart/">مشاهده دمو ←</a>
             </div>
           </div>
         </article>
