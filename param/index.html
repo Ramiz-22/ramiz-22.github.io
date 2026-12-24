@@ -1,0 +1,1134 @@
+<!DOCTYPE html><html class="scroll-smooth" dir="rtl" lang="fa" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>پارام | برای تمام تکه‌های تو — پلتفرم تخصصی سلامت روان و روان‌درمانی آنلاین</title>
+<!-- Tailwind CSS CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Vazirmatn -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/gh/rastikerdar/shabnam-font@v5.0.1/dist/font-face.css" rel="stylesheet" class="">
+<!-- Tailwind Configuration inspired by Param's brand identity -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ivory: {
+              DEFAULT: '#FAF8EF',
+              dark: '#F3EFE4',
+              card: '#FBF9F2',
+              tint: '#F5F2E7',
+            },
+            pistachio: {
+              DEFAULT: '#CADB7F',
+              light: '#E2EEAC',
+              tint: '#EFF6D5',
+              dark: '#A6BA57',
+            },
+            botanical: {
+              DEFAULT: '#27382B',
+              deep: '#1C2B20',
+              muted: '#4A5B4E',
+              light: '#6F8073',
+            },
+            sage: {
+              DEFAULT: '#7E9654',
+              soft: '#A3B86C',
+              tint: '#EBF2D8',
+              forest: '#466348',
+            },
+            warmborder: '#E3DFC9'
+          },
+          boxShadow: {
+            'warm': '0 10px 30px -10px rgba(70,99,72,0.12)',
+            'warm-lg': '0 18px 40px -12px rgba(39,56,43,0.18)',
+            'glow-pistachio': '0 0 25px rgba(202, 219, 127, 0.45)',
+          },
+          borderRadius: {
+            '2.5xl': '1.25rem',
+            '3xl': '1.75rem',
+            '4xl': '2.25rem',
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Typography & Brand Animations -->
+<style data-purpose="brand-motion">
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: #FAF8EF;
+      color: #27382B;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    
+    ::selection {
+      background-color: #CADB7F;
+      color: #1C2B20;
+    }
+
+    /* Scroll reveal animation base */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-on-scroll.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Organic Floating Keyframe */
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-8px) rotate(2deg);
+      }
+    }
+    .animate-float {
+      animation: gentleFloat 6s ease-in-out infinite;
+    }
+    .animate-float-delayed {
+      animation: gentleFloat 7s ease-in-out 1.5s infinite;
+    }
+
+    /* Story highlight scrollbar hide */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .animate-float, .animate-float-delayed {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#FAF8EF] text-[#27382B] selection:bg-[#CADB7F] min-h-screen flex flex-col font-sans" style="font-family: Shabnam, Vazirmatn, -apple-system, BlinkMacSystemFont, sans-serif;">
+<!-- BEGIN: MainHeader -->
+<header class="sticky top-0 z-50 bg-[#FAF8EF]/90 backdrop-blur-md border-b border-[#E3DFC9]/70 transition-all duration-300" id="mainHeader">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+<!-- Logo & Brand Wordmark directly inspired by parampsy avatar -->
+<a class="flex items-center gap-3.5 group" data-purpose="brand-logo" href="#">
+<div class="w-11 h-11 rounded-full bg-[#A3B86C] text-[#FAF8EF] flex items-center justify-center p-1.5 shadow-sm border border-[#7E9654]/40 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
+<!-- Param Stylized Wordmark SVG from Instagram Icon -->
+<svg class="w-full h-full text-white fill-current" viewBox="0 0 100 100">
+<path d="M22 65V35C22 32 24 30 27 30C30 30 32 32 32 35V65C32 68 30 70 27 70C24 70 22 68 22 65Z" fill="currentColor"></path>
+<path d="M42 65V35C42 32 44 30 47 30C50 30 52 32 52 35V65C52 68 50 70 47 70C44 70 42 68 42 65Z" fill="currentColor"></path>
+<path d="M42 65H68C72 65 76 62 76 58V45C76 40 72 38 68 38H60" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"></path>
+<!-- The 3 distinct dots underneath 'ر' / 'ا' from brand avatar -->
+<circle cx="48" cy="79" fill="currentColor" r="3.5"></circle>
+<circle cx="58" cy="79" fill="currentColor" r="3.5"></circle>
+<circle cx="68" cy="79" fill="currentColor" r="3.5"></circle>
+</svg>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-black text-2xl tracking-tight text-[#27382B] leading-none">پارام</span>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#CADB7F]/50 text-[#3F5428]">روان‌درمانی</span>
+</div>
+<span class="text-xs text-[#6F8073] font-medium mt-1">«برای تمام تکه‌های تو»</span>
+</div>
+</a>
+<!-- Navigation Links -->
+<nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#4A5B4E]">
+<a class="hover:text-[#27382B] hover:scale-105 transition-all py-1" href="#about">داستان پارام</a>
+<a class="hover:text-[#27382B] hover:scale-105 transition-all py-1" href="#approach">مسیر انتخاب درمانگر</a>
+<a class="hover:text-[#27382B] hover:scale-105 transition-all py-1" href="#services">حیطه‌های تخصصی</a>
+<a class="hover:text-[#27382B] hover:scale-105 transition-all py-1" href="#standards">استانداردهای بالینی</a>
+<a class="hover:text-[#27382B] hover:scale-105 transition-all py-1" href="#journal">مجله تحلیلی</a>
+</nav>
+<!-- Primary Action CTA -->
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#27382B] text-[#FAF8EF] text-sm font-semibold hover:bg-[#466348] hover:shadow-warm transition-all duration-300 transform active:scale-95" href="https://t.me/ParamContact" rel="noopener noreferrer" target="_blank">
+<span class="">رزرو وقت و ارتباط</span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#CADB7F] animate-ping"></span>
+</a>
+</div>
+</div>
+</header>
+<!-- END: MainHeader -->
+<main class="flex-grow">
+<!-- BEGIN: Story Highlights Row (Direct Instagram Highlight Badges) -->
+
+<!-- END: Story Highlights Row -->
+<!-- BEGIN: HeroSection with Authentic Param Artwork Character & Metaphor -->
+<section class="py-14 lg:py-24 border-b border-[#E3DFC9]/70 relative overflow-hidden bg-gradient-to-b from-[#FAF8EF] via-[#FAF8EF] to-[#F3EFE4]/50">
+<!-- Subtle Ambient Glows -->
+<div class="absolute -top-32 -left-32 w-96 h-96 bg-[#CADB7F]/25 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute bottom-0 right-10 w-80 h-80 bg-[#A3B86C]/15 rounded-full blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+<!-- Text & Value Prop (7 cols) -->
+<div class="lg:col-span-7 flex flex-col items-start reveal-on-scroll is-revealed">
+<!-- Brand Badge -->
+<div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#EFF6D5] border border-[#CADB7F] text-[#3F5428] text-xs font-bold mb-6 shadow-sm">
+<span class="text-sm">🧩</span>
+<span class="">پارام؛ برای تمام تکه‌های تو</span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#7E9654]"></span>
+<span class="font-normal text-[#6F8073]">رویکرد آگاهانه به روان‌درمانی</span>
+</div>
+<h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-[#27382B] leading-[1.3] lg:leading-[1.2] tracking-tight mb-6">
+          درمان، از یک انتخاب 
+          <span class="relative inline-block text-[#466348]">
+<span class="relative z-10">آگاهانه</span>
+<span class="absolute bottom-2 inset-x-0 h-3 bg-[#CADB7F] -z-0 rounded-sm opacity-80 transform -rotate-1"></span>
+</span>
+          شروع می‌شود.
+        </h1>
+<p class="text-base sm:text-lg text-[#4A5B4E] leading-relaxed mb-8 max-w-2xl font-normal">
+          پیدا کردن درمانگر مناسب، فقط پر کردن یک فرم یا انتخاب از روی تقویم نیست. در پارام، به تناسب میان نیازهای تو، پیشینه حرفه‌ای درمانگر و امنیت رابطه‌ای که قرار است در این مسیر شکل بگیرد، اصالت می‌دهیم.
+        </p>
+<!-- CTA Buttons Row -->
+<div class="flex flex-wrap items-center gap-4 sm:gap-5 w-full mb-10">
+<a class="px-8 py-4 rounded-full bg-[#27382B] text-[#FAF8EF] text-base font-bold hover:bg-[#466348] hover:shadow-warm-lg transition-all duration-300 transform active:scale-95 flex items-center gap-2 group" href="https://t.me/ParamContact" rel="noopener noreferrer" target="_blank">
+<span class="">برای شروع، با ما در ارتباط باش</span>
+<span class="transition-transform group-hover:-translate-x-1">←</span>
+</a>
+<a class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[#7E9654]/40 bg-white/70 hover:bg-[#EFF6D5] text-sm font-semibold text-[#27382B] transition-all duration-200" href="#approach">
+<span class="">با رویکرد پارام آشنا شو</span>
+<span class="">↓</span>
+</a>
+</div>
+<!-- Trust Mini Badges -->
+<div class="pt-6 border-t border-[#E3DFC9] w-full grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs text-[#6F8073]">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#CADB7F]"></span>
+<span class="">بیش از ۲۳ هزار همراه آگاه</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#CADB7F]"></span>
+<span class="">سوپرویژن بالینی پیوسته</span>
+</div>
+<div class="flex items-center gap-2 col-span-2 sm:col-span-1">
+<span class="w-2 h-2 rounded-full bg-[#CADB7F]"></span>
+<span class="">رازداری کامل اتاق درمان</span>
+</div>
+</div>
+</div>
+<!-- Warm Editorial Brand Illustration Card (5 cols) directly recreating the art style of image.png -->
+<div class="lg:col-span-5 reveal-on-scroll is-revealed">
+<div class="relative max-w-md mx-auto">
+<!-- Decorative Floating Puzzle Metaphor -->
+<div class="absolute -top-6 -right-6 z-20 bg-white rounded-2xl p-3.5 shadow-warm border border-[#CADB7F]/60 animate-float flex items-center gap-3">
+<span class="text-2xl">🧩</span>
+<div>
+<p class="text-[11px] font-bold text-[#27382B] leading-tight">برای دوست‌داشتنی بودن</p>
+<p class="text-[10px] text-[#6F8073]">لازم نیست بی‌دردسر باشی...</p>
+</div>
+</div>
+<!-- Decorative Floating Session Badge -->
+<div class="absolute -bottom-6 -left-6 z-20 bg-[#27382B] text-[#FAF8EF] rounded-2xl p-3 shadow-warm-lg animate-float-delayed flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-[#CADB7F] text-[#27382B] flex items-center justify-center text-xs font-bold">
+              ✓
+            </div>
+<div class="text-[11px]">
+<p class="font-bold">اتحاد درمانی امن</p>
+<p class="text-[10px] text-[#CADB7F]">فضایی برای شنیده شدن</p>
+</div>
+</div>
+<!-- Main Character Illustration Frame from Param Instagram -->
+<div class="bg-[#CADB7F]/30 rounded-3xl p-4 border border-[#CADB7F]/70 shadow-warm relative overflow-hidden">
+<div class="bg-[#FAF8EF] rounded-2xl overflow-hidden border border-[#E3DFC9] relative">
+<!-- Subtle top speech bubble as seen in Param post: «به پارام خوش اومدید» -->
+<div class="p-5 pb-0 flex justify-between items-start">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 bg-[#EFF6D5] rounded-full border border-[#CADB7F] text-[11px] font-bold text-[#3F5428]">
+<span class="">به پارام خوش‌آمدی</span>
+<span class="">✨</span>
+</div>
+<div class="text-xs text-[#7E9654] font-bold">parampsy@</div>
+</div>
+<!-- Param Character Illustration SVG (Gentle person with sprout / leaf hair and heart puzzle piece) -->
+<div class="w-full flex items-center justify-center pt-2 px-6">
+<svg class="w-64 h-72 text-[#466348]" fill="none" viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg">
+<!-- Soft background color patch -->
+<path d="M40 80C40 40 260 40 260 80C260 160 270 240 270 340H30C30 240 40 160 40 80Z" fill="#E8F1C8" opacity="0.65"></path>
+<!-- Gentle organic body silhouette -->
+<path d="M60 340C60 280 85 240 115 220V190C115 190 100 180 95 160C90 140 95 125 95 125L85 120C80 120 75 130 75 135C75 145 80 155 80 155V170C65 185 55 205 45 235C35 265 30 300 30 340H60Z" fill="#CADB7F" opacity="0.4"></path>
+<path d="M150 200C195 200 245 235 255 340H45C55 235 105 200 150 200Z" fill="#FBF9F2" stroke="#27382B" stroke-linecap="round" stroke-width="3"></path>
+<!-- Neck & Chin -->
+<path d="M135 185V210C135 218 165 218 165 210V185" fill="#FBF9F2" stroke="#27382B" stroke-linecap="round" stroke-width="3"></path>
+<!-- Head / Face -->
+<ellipse cx="150" cy="135" fill="#FAF8EF" rx="42" ry="50" stroke="#27382B" stroke-width="3"></ellipse>
+<!-- Ears -->
+<ellipse cx="106" cy="135" fill="#FAF8EF" rx="7" ry="11" stroke="#27382B" stroke-width="2.5"></ellipse>
+<ellipse cx="194" cy="135" fill="#FAF8EF" rx="7" ry="11" stroke="#27382B" stroke-width="2.5"></ellipse>
+<!-- Calm, Kind Facial Features -->
+<!-- Eyes -->
+<circle cx="136" cy="130" fill="#27382B" r="3"></circle>
+<circle cx="164" cy="130" fill="#27382B" r="3"></circle>
+<!-- Gentle smile -->
+<path d="M143 150C147 154 153 154 157 150" stroke="#27382B" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Nose dash -->
+<path d="M150 135V142" stroke="#27382B" stroke-linecap="round" stroke-width="2"></path>
+<!-- Warm blush -->
+<ellipse cx="130" cy="140" fill="#E2EEAC" rx="4" ry="2"></ellipse>
+<ellipse cx="170" cy="140" fill="#E2EEAC" rx="4" ry="2"></ellipse>
+<!-- Sprout / Leaf growing from head (Signature Param Instagram character) -->
+<path d="M150 85V70" stroke="#27382B" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M150 70C150 60 162 60 162 68C162 76 150 70 150 70Z" fill="#CADB7F" stroke="#27382B" stroke-width="2"></path>
+<path d="M150 73C150 65 138 65 138 72C138 79 150 73 150 73Z" fill="#A3B86C" stroke="#27382B" stroke-width="2"></path>
+<!-- Puzzle / Heart Piece on chest («برای تمام تکه‌های تو») -->
+<g transform="translate(142, 250)">
+<path d="M8 2.5C4  -2 0 1 0 4.5C0 8.5 8 13.5 8 13.5C8 13.5 16 8.5 16 4.5C16 1 12 -2 8 2.5Z" fill="#7E9654"></path>
+</g>
+<!-- Floating sparkles -->
+<path d="M95 105L98 97L101 105L109 108L101 111L98 119L95 111L87 108L95 105Z" fill="#CADB7F"></path>
+<path d="M205 95L207 90L209 95L214 97L209 99L207 104L205 99L200 97L205 95Z" fill="#CADB7F"></path>
+</svg>
+</div>
+<!-- Warm Quote Ribbon inside illustration card -->
+<div class="p-4 bg-[#F3EFE4] border-t border-[#E3DFC9] text-center">
+<p class="text-xs font-semibold text-[#27382B] leading-relaxed">
+                  «قرار نیست فقط اون بخش‌هایی از تو که دوست‌داشتنشون آسونه، دوست داشته بشن.»
+                </p>
+<span class="text-[10px] text-[#6F8073] mt-1 block">پلتفرم سلامت روان پارام</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: BrandPhilosophy & Story (Instagram Manifesto Highlight) -->
+<section class="py-20 lg:py-28 bg-[#F3EFE4] border-b border-[#E3DFC9]/80 relative" id="about">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+<!-- Philosophy Quote side -->
+<div class="lg:col-span-5 reveal-on-scroll is-revealed">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8EF] border border-[#CADB7F] text-[#466348] text-xs font-bold mb-4">
+<span class="">روایت و مانیفست پارام</span>
+<span class="">🌱</span>
+</div>
+<h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-[#27382B] leading-snug mb-6">
+          «هر درمانگر حرفه‌ای، لزوماً انتخاب مناسب هر فرد نیست.»
+        </h2>
+<div class="h-1.5 w-20 bg-[#CADB7F] rounded-full mb-6"></div>
+<p class="text-[#4A5B4E] text-base leading-relaxed mb-6 font-normal">
+          اتحاد درمانی، قوی‌ترین شاخص پیش‌بینی‌کننده موفقیت درمان است. این پیوند بر پایه فهم عمیق، احساس امنیت در گفتن ناگفته‌ها و احترام به کرامت انسانی شکل می‌گیرد.
+        </p>
+<!-- Signature Quote Card from Param's Post in image.png -->
+<div class="p-5 rounded-2xl bg-[#FAF8EF] border border-[#CADB7F] shadow-sm relative overflow-hidden">
+<div class="absolute -left-4 -bottom-4 text-5xl opacity-20">🌿</div>
+<p class="text-xs sm:text-sm font-medium text-[#27382B] leading-relaxed italic">
+            «برای دوست‌داشتنی بودن، لازم نیست همیشه سرحال، آروم و بی‌دردسر باشی. قرار نیست فقط بخش‌های آسان و هموار روان پذیرفته شوند؛ اتاق درمان جایی است برای همه تکه‌های پراکنده تو.»
+          </p>
+<div class="mt-3 flex items-center justify-between text-[11px] text-[#7E9654] font-bold">
+<span class="">تیم روان‌درمانگران پارام</span>
+<span class="">#برای_تمام_تکه‌های_تو</span>
+</div>
+</div>
+</div>
+<!-- Explanatory Content & Value Pillars -->
+<div class="lg:col-span-7 flex flex-col gap-6 text-[#4A5B4E] text-base leading-relaxed reveal-on-scroll is-revealed">
+<p class="text-lg text-[#27382B] font-medium leading-relaxed">
+          در جهان شتاب‌زده امروز، بسیاری از سامانه‌ها فرآیند روان‌درمانی را به یک فهرست خودکار و رزرو تقویمی ساده تقلیل داده‌اند. اما ساختار روان، تاریخچه زیسته و رنج‌های منحصربه‌فرد انسان‌ها با الگوریتم‌های ماشینی درمان نمی‌شوند.
+        </p>
+<p class="">
+          پارام بستری است پایبند به اصالت رابطه بالینی. ما باور داریم مسیر التیام از انتخاب درست سرچشمه می‌گیرد؛ نقطه‌ای که در آن نیازمندی مراجع با متدولوژی، سبک شخصیتی و حساسیت انسانی روان‌درمانگر در یک راستا قرار می‌گیرد.
+        </p>
+<!-- Interactive Value Feature Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 mt-2">
+<div class="p-6 bg-[#FAF8EF] rounded-2xl border border-[#E3DFC9] hover:border-[#CADB7F] hover:shadow-warm transition-all duration-300 group">
+<div class="w-10 h-10 rounded-xl bg-[#EFF6D5] text-[#466348] flex items-center justify-center font-bold text-lg mb-3 group-hover:scale-110 transition-transform">
+              👥
+            </div>
+<h4 class="text-base font-bold text-[#27382B] mb-2">تناسب انسانی، نه تطبیق کور الگوریتمی</h4>
+<p class="text-xs text-[#6F8073] leading-relaxed">
+              ارزیابی صبورانه دغدغه‌ها و پیشینه زیسته شما توسط تیم بالینی پارام برای معرفی مرتبط‌ترین متخصص.
+            </p>
+</div>
+<div class="p-6 bg-[#FAF8EF] rounded-2xl border border-[#E3DFC9] hover:border-[#CADB7F] hover:shadow-warm transition-all duration-300 group">
+<div class="w-10 h-10 rounded-xl bg-[#EFF6D5] text-[#466348] flex items-center justify-center font-bold text-lg mb-3 group-hover:scale-110 transition-transform">
+              🛡️
+            </div>
+<h4 class="text-base font-bold text-[#27382B] mb-2">سوپرویژن و پاسداری از اخلاق بالینی</h4>
+<p class="text-xs text-[#6F8073] leading-relaxed">
+              نظارت بالینی مستمر، رازداری مطلق مراجع و پایش دائم مرزهای حرفه‌ای اتاق درمان.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: BrandPhilosophy -->
+<!-- BEGIN: HowParamWorks (Interactive Stepper & Path to Therapist) -->
+<section class="py-20 lg:py-28 border-b border-[#E3DFC9]/70 bg-[#FAF8EF]" id="approach">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="max-w-2xl mb-14 reveal-on-scroll is-revealed">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6D5] text-[#466348] text-xs font-bold mb-3">
+<span class="">روند همراهی گام به گام</span>
+<span class="">👣</span>
+</div>
+<h2 class="text-3xl lg:text-4xl font-black text-[#27382B] tracking-tight mb-4">
+        مسیر انتخاب درمانگر در پارام
+      </h2>
+<p class="text-[#4A5B4E] text-base">
+        سه گام پیوسته، سنجیده و شفاف برای شکل‌گیری یک رابطه درمانی اثربخش و پایدار.
+      </p>
+</div>
+<!-- Live Interactive Stepper Container -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal-on-scroll is-revealed">
+<!-- Interactive Steps Navigation (Left on RTL) -->
+<div class="lg:col-span-5 flex flex-col gap-4 justify-between" id="stepsList">
+<!-- Step 1 Trigger -->
+<button class="step-btn text-right p-5 rounded-2xl border transition-all duration-300 bg-[#EFF6D5] border-[#CADB7F] shadow-sm relative overflow-hidden group" data-step="1" type="button">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold text-[#466348] px-2.5 py-0.5 rounded-full bg-white/70">گام اول</span>
+<span class="text-2xl font-light text-[#7E9654] font-serif">۰۱</span>
+</div>
+<h3 class="text-lg font-bold text-[#27382B] mb-1">شناخت نیازها و بستر فردی</h3>
+<p class="text-xs text-[#4A5B4E] leading-relaxed">
+            گفت‌وگوی نخست با تیم پذیرش؛ شنیدن بدون قضاوت دغدغه‌ها، تجارب پیشین و شرایط زمانی شما.
+          </p>
+</button>
+<!-- Step 2 Trigger -->
+<button class="step-btn text-right p-5 rounded-2xl border transition-all duration-300 bg-white/60 border-[#E3DFC9] hover:bg-[#F3EFE4] group" data-step="2" type="button">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold text-[#6F8073] px-2.5 py-0.5 rounded-full bg-[#FAF8EF]">گام دوم</span>
+<span class="text-2xl font-light text-[#7E9654]/60 font-serif">۰۲</span>
+</div>
+<h3 class="text-lg font-bold text-[#27382B] mb-1">بررسی تناسب تخصصی و رویکردی</h3>
+<p class="text-xs text-[#6F8073] leading-relaxed">
+            پیشنهاد درمانگر متناسب با رویکرد تحلیلی، روان‌پویشی، اگزیستانسیال یا شناختی بر پایه سنجش بالینی.
+          </p>
+</button>
+<!-- Step 3 Trigger -->
+<button class="step-btn text-right p-5 rounded-2xl border transition-all duration-300 bg-white/60 border-[#E3DFC9] hover:bg-[#F3EFE4] group" data-step="3" type="button">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold text-[#6F8073] px-2.5 py-0.5 rounded-full bg-[#FAF8EF]">گام سوم</span>
+<span class="text-2xl font-light text-[#7E9654]/60 font-serif">۰۳</span>
+</div>
+<h3 class="text-lg font-bold text-[#27382B] mb-1">شروع آگاهانه و پایش رابطه</h3>
+<p class="text-xs text-[#6F8073] leading-relaxed">
+            آغاز جلسات آنلاین در بستری امن، با پایش مداوم حس امنیت و اتحاد مراجع و درمانگر.
+          </p>
+</button>
+</div>
+<!-- Interactive Preview Display Card (Right on RTL) -->
+<div class="lg:col-span-7">
+<div class="h-full bg-[#F3EFE4] rounded-3xl p-8 sm:p-10 border border-[#CADB7F] shadow-warm flex flex-col justify-between transition-all duration-300" id="stepDetailCard">
+<div>
+<div class="flex items-center justify-between pb-6 border-b border-[#E3DFC9]">
+<div class="flex items-center gap-3">
+<span class="w-10 h-10 rounded-full bg-[#CADB7F] text-[#27382B] flex items-center justify-center font-bold text-lg" id="stepBadgeIcon">
+                  💬
+                </span>
+<div>
+<span class="text-xs font-bold text-[#7E9654]" id="stepNumberTag">مرحله اول فرآیند</span>
+<h4 class="text-xl font-black text-[#27382B]" id="stepTitlePreview">شنیدن دغدغه‌ها در محیطی امن و بدون پیش‌داوری</h4>
+</div>
+</div>
+<span class="text-3xl font-serif text-[#7E9654] font-bold" id="stepNumberBadge">۰۱</span>
+</div>
+<p class="text-sm text-[#4A5B4E] leading-relaxed my-6" id="stepDescriptionPreview">
+              در نخستین مکالمه با همکاران پذیرش پارام، شما نیازی به دانستن اصطلاحات روان‌شناسی ندارید. کافی است از آنچه شما را به فکر درمان انداخته، تجارب گذشته‌تان از اتاق مشاوره، ترجیح جنسیت یا بازه زمانی دلخواه‌تان بگویید. این گفت‌وگو به ما امکان می‌دهد تصویر واقعی‌تری از اولویت‌های شما داشته باشیم.
+            </p>
+<!-- Micro feature bullet points -->
+<div class="space-y-3 bg-[#FAF8EF] p-5 rounded-2xl border border-[#E3DFC9]" id="stepBullets">
+<div class="flex items-center gap-2.5 text-xs text-[#27382B] font-semibold">
+<span class="w-2 h-2 rounded-full bg-[#7E9654]"></span>
+<span class="">امکان مطرح کردن ترجیحات زبانی، زمانی و اقتصادی</span>
+</div>
+<div class="flex items-center gap-2.5 text-xs text-[#27382B] font-semibold">
+<span class="w-2 h-2 rounded-full bg-[#7E9654]"></span>
+<span class="">کاملاً رایگان، محرمانه و بدون الزام به رزرو فوری</span>
+</div>
+<div class="flex items-center gap-2.5 text-xs text-[#27382B] font-semibold">
+<span class="w-2 h-2 rounded-full bg-[#7E9654]"></span>
+<span class="">پاسخگویی سریع در تلگرام و بسترهای پیام‌رسان</span>
+</div>
+</div>
+</div>
+<div class="pt-6 mt-6 border-t border-[#E3DFC9] flex flex-wrap items-center justify-between gap-4">
+<span class="text-xs text-[#6F8073]">آماده شروع نخستین گفت‌وگو هستید؟</span>
+<a class="px-5 py-2.5 rounded-full bg-[#27382B] text-[#FAF8EF] text-xs font-bold hover:bg-[#466348] transition-colors inline-flex items-center gap-2" href="https://t.me/ParamContact" rel="noopener noreferrer" target="_blank">
+<span class="">ارتباط با پشتیبانی پارام</span>
+<span class="">←</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: HowParamWorks -->
+<!-- BEGIN: ServicesSection (Specializations with Expandable Panels) -->
+<section class="py-20 lg:py-28 bg-[#F3EFE4] border-b border-[#E3DFC9]/80" id="services">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal-on-scroll is-revealed">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8EF] text-[#466348] text-xs font-bold mb-3">
+<span class="">دپارتمان‌های کلینیکی پارام</span>
+<span class="">🌿</span>
+</div>
+<h2 class="text-3xl lg:text-4xl font-black text-[#27382B] tracking-tight">
+          حیطه‌های تخصصی درمان
+        </h2>
+</div>
+<p class="text-sm text-[#6F8073] max-w-md">
+        ارائه خدمات سلامت روان با درمانگران دارای پروانه تخصصی و تجربه بالینی متمرکز در هر حوزه.
+      </p>
+</div>
+<!-- Editorial Interactive Accordion Rows -->
+<div class="divide-y divide-[#E3DFC9] border-y border-[#E3DFC9] reveal-on-scroll is-revealed" id="servicesAccordion">
+<!-- Service 1: درمان فردی -->
+<div class="service-item py-6 transition-all duration-300">
+<button class="w-full text-right flex flex-col md:flex-row md:items-center justify-between gap-4 group cursor-pointer focus:outline-none" onclick="toggleService(0)">
+<div class="flex items-center gap-4 md:w-1/3">
+<span class="w-8 h-8 rounded-full bg-[#CADB7F]/60 text-[#27382B] flex items-center justify-center font-mono font-bold text-xs">۰۱</span>
+<div>
+<h3 class="text-xl font-bold text-[#27382B] group-hover:text-[#466348] transition-colors">روان‌درمانی فردی</h3>
+<span class="text-xs text-[#7E9654] font-medium">بزرگسالان و جوانان</span>
+</div>
+</div>
+<p class="text-sm text-[#4A5B4E] md:w-1/2 leading-relaxed">
+            مواجهه با اضطراب فراگیر، افسردگی، تروماهای حل‌نشده، سوگ، بحران‌های هویت و گذارهای زیستی.
+          </p>
+<div class="md:w-1/6 flex justify-end">
+<span class="arrow-icon w-9 h-9 rounded-full border border-[#CADB7F] bg-[#FAF8EF] flex items-center justify-center text-sm text-[#27382B] group-hover:bg-[#CADB7F] transition-all transform duration-300">
+              ↓
+            </span>
+</div>
+</button>
+<!-- Expanded Details -->
+<div class="service-body hidden pt-6 pb-2 text-xs text-[#4A5B4E] leading-relaxed">
+<div class="p-5 rounded-2xl bg-[#FAF8EF] border border-[#CADB7F]/60 grid grid-cols-1 md:grid-cols-3 gap-4">
+<div>
+<span class="font-bold text-[#27382B] block mb-1">رویکردهای بالینی:</span>
+<span class="">روان‌پویشی فشرده (ISTDP)، روان‌کاوی معاصر، درمان پذیرش و تعهد (ACT)</span>
+</div>
+<div>
+<span class="font-bold text-[#27382B] block mb-1">مدت هر جلسه:</span>
+<span class="">۵۰ دقیقه هفتگی در پلتفرم امن اختصاصی</span>
+</div>
+<div>
+<span class="font-bold text-[#27382B] block mb-1">مناسب برای:</span>
+<span class="">احساس گیر افتادن، الگوهای عاطفی تکرارشونده و بازسازی عزت‌نفس</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Service 2: زوج‌درمانی -->
+<div class="service-item py-6 transition-all duration-300">
+<button class="w-full text-right flex flex-col md:flex-row md:items-center justify-between gap-4 group cursor-pointer focus:outline-none" onclick="toggleService(1)">
+<div class="flex items-center gap-4 md:w-1/3">
+<span class="w-8 h-8 rounded-full bg-[#CADB7F]/60 text-[#27382B] flex items-center justify-center font-mono font-bold text-xs">۰۲</span>
+<div>
+<h3 class="text-xl font-bold text-[#27382B] group-hover:text-[#466348] transition-colors">زوج‌درمانی و پویایی رابطه</h3>
+<span class="text-xs text-[#7E9654] font-medium">زوج‌ها و روابط نزدیک</span>
+</div>
+</div>
+<p class="text-sm text-[#4A5B4E] md:w-1/2 leading-relaxed">
+            بررسی الگوهای تعارض، چرخه دوری و خشم، ترمیم اعتماد پس از آسیب، و شفاف‌سازی خواسته‌های مشترک.
+          </p>
+<div class="md:w-1/6 flex justify-end">
+<span class="arrow-icon w-9 h-9 rounded-full border border-[#CADB7F] bg-[#FAF8EF] flex items-center justify-center text-sm text-[#27382B] group-hover:bg-[#CADB7F] transition-all transform duration-300">
+              ↓
+            </span>
+</div>
+</button>
+<div class="service-body hidden pt-6 pb-2 text-xs text-[#4A5B4E] leading-relaxed">
+<div class="p-5 rounded-2xl bg-[#FAF8EF] border border-[#CADB7F]/60 grid grid-cols-1 md:grid-cols-3 gap-4">
+<div>
+<span class="font-bold text-[#27382B] block mb-1">رویکردهای بالینی:</span>
+<span class="">درمان هیجان‌مدار زوجی (EFT)، زوج‌درمانی گاتمن، مشاوره پیش از ازدواج</span>
+</div>
+<div>
+<span class="font-bold text-[#27382B] block mb-1">مدت هر جلسه:</span>
+<span class="">۷۵ تا ۹۰ دقیقه با حضور مشترک طرفین</span>
+</div>
+<div>
+<span class="font-bold text-[#27382B] block mb-1">مناسب برای:</span>
+<span class="">سردی عاطفی، بحران خیانت، بن‌بست در گفتگو و تصمیم‌گیری‌های حیاتی</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Service 3: کودک و نوجوان -->
+<div class="service-item py-6 transition-all duration-300">
+<button class="w-full text-right flex flex-col md:flex-row md:items-center justify-between gap-4 group cursor-pointer focus:outline-none" onclick="toggleService(2)">
+<div class="flex items-center gap-4 md:w-1/3">
+<span class="w-8 h-8 rounded-full bg-[#CADB7F]/60 text-[#27382B] flex items-center justify-center font-mono font-bold text-xs">۰۳</span>
+<div>
+<h3 class="text-xl font-bold text-[#27382B] group-hover:text-[#466348] transition-colors">روان‌درمانی کودک و نوجوان</h3>
+<span class="text-xs text-[#7E9654] font-medium">رشد، هیجان و والدگری</span>
+</div>
+</div>
+<p class="text-sm text-[#4A5B4E] md:w-1/2 leading-relaxed">
+            مدیریت اضطراب جدایی، پرخاشگری، افت تحصیلی، بحران‌های بلوغ و جلسات منظم فرزندپروری برای والدین.
+          </p>
+<div class="md:w-1/6 flex justify-end">
+<span class="arrow-icon w-9 h-9 rounded-full border border-[#CADB7F] bg-[#FAF8EF] flex items-center justify-center text-sm text-[#27382B] group-hover:bg-[#CADB7F] transition-all transform duration-300">
+              ↓
+            </span>
+</div>
+</button>
+<div class="service-body hidden pt-6 pb-2 text-xs text-[#4A5B4E] leading-relaxed">
+<div class="p-5 rounded-2xl bg-[#FAF8EF] border border-[#CADB7F]/60 grid grid-cols-1 md:grid-cols-3 gap-4">
+<div>
+<span class="font-bold text-[#27382B] block mb-1">رویکرد بالینی:</span>
+<span class="">بازی‌درمانی شناختی، درمان دلبستگی‌محور، مشاوره خانواده</span>
+</div>
+<div>
+<span class="font-bold text-[#27382B] block mb-1">چارچوب جلسات:</span>
+<span class="">ترکیب جلسات فردی کودک با جلسات بازخورد والدگری</span>
+</div>
+<div>
+<span class="font-bold text-[#27382B] block mb-1">مناسب برای:</span>
+<span class="">ترس‌های مرضی، انزوای نوجوان، چالش با مدرسه و تعارضات نسلی</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Service 4: دارودرمانی -->
+<div class="service-item py-6 transition-all duration-300">
+<button class="w-full text-right flex flex-col md:flex-row md:items-center justify-between gap-4 group cursor-pointer focus:outline-none" onclick="toggleService(3)">
+<div class="flex items-center gap-4 md:w-1/3">
+<span class="w-8 h-8 rounded-full bg-[#CADB7F]/60 text-[#27382B] flex items-center justify-center font-mono font-bold text-xs">۰۴</span>
+<div>
+<h3 class="text-xl font-bold text-[#27382B] group-hover:text-[#466348] transition-colors">دارودرمانی و روان‌پزشکی همکار</h3>
+<span class="text-xs text-[#7E9654] font-medium">مداخله پزشکی پیوسته</span>
+</div>
+</div>
+<p class="text-sm text-[#4A5B4E] md:w-1/2 leading-relaxed">
+            ویزیت تخصصی توسط روان‌پزشک در موارد نیازمند دارودرمانی همراه با هماهنگی دقیق با روان‌درمانگر شما.
+          </p>
+<div class="md:w-1/6 flex justify-end">
+<span class="arrow-icon w-9 h-9 rounded-full border border-[#CADB7F] bg-[#FAF8EF] flex items-center justify-center text-sm text-[#27382B] group-hover:bg-[#CADB7F] transition-all transform duration-300">
+              ↓
+            </span>
+</div>
+</button>
+<div class="service-body hidden pt-6 pb-2 text-xs text-[#4A5B4E] leading-relaxed">
+<div class="p-5 rounded-2xl bg-[#FAF8EF] border border-[#CADB7F]/60 grid grid-cols-1 md:grid-cols-3 gap-4">
+<div>
+<span class="font-bold text-[#27382B] block mb-1">متخصصین همکار:</span>
+<span class="">متخصصان اعصاب و روان (روان‌پزشک) با نگاه غیرداروزده و همکار تراپی</span>
+</div>
+<div>
+<span class="font-bold text-[#27382B] block mb-1">نظارت پیوسته:</span>
+<span class="">تنظیم دوز، بررسی عوارض و برنامه قطع دارو با کمترین عوارض</span>
+</div>
+<div>
+<span class="font-bold text-[#27382B] block mb-1">مناسب برای:</span>
+<span class="">افسردگی شدید، اختلالات دوقطبی، وسواس‌های ناتوان‌کننده و پانیک</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Instagram Highlight CTA Prompt -->
+<div class="mt-12 text-center reveal-on-scroll is-revealed">
+<span class="text-xs text-[#6F8073]">
+        مطمئن نیستی کدام حیطه برای وضعیت فعلی تو مناسب‌تر است؟
+      </span>
+<a class="mr-2 text-xs font-bold text-[#27382B] underline decoration-[#CADB7F] underline-offset-4 hover:text-[#466348]" href="https://t.me/ParamContact" rel="noopener noreferrer" target="_blank">
+        همین حالا به تیم پذیرش پیام بده
+      </a>
+</div>
+</div>
+</section>
+<!-- END: ServicesSection -->
+<!-- BEGIN: ClinicalStandards (Ethical Supervision, Team & Safety) -->
+<section class="py-20 lg:py-28 border-b border-[#E3DFC9]/70 bg-[#FAF8EF]" id="standards">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+<!-- Visual Card: Real Team & Clinical Framework directly inspired by 'داستان پارام' in image.png -->
+<div class="lg:col-span-5 reveal-on-scroll is-revealed">
+<div class="bg-[#F3EFE4] rounded-3xl border border-[#CADB7F] p-8 shadow-warm relative overflow-hidden flex flex-col justify-between min-h-[420px]">
+<div class="relative z-10">
+<!-- Header Stamp -->
+<div class="flex items-center justify-between mb-6">
+<div class="w-12 h-12 rounded-full bg-[#27382B] text-[#CADB7F] flex items-center justify-center p-2 shadow-sm">
+<!-- Mini Param wordmark -->
+<svg class="w-full h-full fill-current" viewBox="0 0 100 100">
+<path d="M22 65V35C22 32 24 30 27 30C30 30 32 32 32 35V65C32 68 30 70 27 70C24 70 22 68 22 65Z"></path>
+<path d="M42 65V35C42 32 44 30 47 30C50 30 52 32 52 35V65C52 68 50 70 47 70C44 70 42 68 42 65Z"></path>
+<path d="M42 65H68C72 65 76 62 76 58V45C76 40 72 38 68 38H60" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"></path>
+<circle cx="48" cy="79" r="3.5"></circle>
+<circle cx="58" cy="79" r="3.5"></circle>
+<circle cx="68" cy="79" r="3.5"></circle>
+</svg>
+</div>
+<span class="text-[11px] font-bold px-3 py-1 rounded-full bg-[#CADB7F]/60 text-[#27382B]">
+                استاندارد بالینی پارام
+              </span>
+</div>
+<!-- Team Story Caption reference to the group picture in image.png -->
+<div class="space-y-4">
+<h3 class="text-xl font-black text-[#27382B] leading-snug">
+                «اتحاد درمانی، یک قول دوطرفه برای مراقبت از روان انسان است.»
+              </h3>
+<p class="text-xs text-[#4A5B4E] leading-relaxed">
+                تیم درمانگران پارام متشکل از دانش‌آموختگان برگزیده مقاطع ارشد و دکتری روان‌شناسی است که همگی سابقه روان‌درمانی فردی شخصی و ساعات مستمر سوپرویژن دارند.
+              </p>
+</div>
+</div>
+<!-- Bottom Card Badges -->
+<div class="pt-6 border-t border-[#E3DFC9] relative z-10 flex items-center justify-between text-xs text-[#27382B] font-bold">
+<span class="flex items-center gap-1.5">
+<span class="text-base">👥</span>
+<span class="">بیش از ۳۰ درمانگر ارزیابی‌شده</span>
+</span>
+<span class="text-[#7E9654]">سوپرویژن هفتگی</span>
+</div>
+</div>
+</div>
+<!-- Standards Manifesto & Pillars -->
+<div class="lg:col-span-7 reveal-on-scroll is-revealed">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6D5] text-[#466348] text-xs font-bold mb-3">
+<span class="">تضمین کیفیت و چارچوب اخلاقی</span>
+<span class="">🛡️</span>
+</div>
+<h2 class="text-3xl lg:text-4xl font-black text-[#27382B] leading-tight mb-6">
+          انتخاب درمانگر، فراتر از یک فهرست و تقویم است.
+        </h2>
+<p class="text-[#4A5B4E] text-base leading-relaxed mb-8">
+          سلامت روان مراجعان امانتی گران‌بهاست. ما در پارام، پیش از همکاری با هر درمانگر، فرآیند چندمرحله‌ای سخت‌گیرانه‌ای شامل احراز مدارک تخصصی، ارزیابی تعهد اخلاقی و توانمندی ایجاد اتحاد بالینی را به اجرا می‌گذاریم.
+        </p>
+<!-- Pillars List -->
+<div class="space-y-5 mb-8">
+<div class="flex items-start gap-4 p-4 rounded-2xl bg-[#F3EFE4]/60 border border-[#E3DFC9]">
+<div class="w-8 h-8 rounded-full bg-[#CADB7F] text-[#27382B] flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">
+              ✓
+            </div>
+<div>
+<h4 class="text-base font-bold text-[#27382B] mb-1">نظارت بالینی مستمر (Clinical Supervision)</h4>
+<p class="text-xs text-[#6F8073] leading-relaxed">
+                تمام درمانگران همکار، پروتکل‌های بحث کیس بدون نام و بازنگری فرآیند جلسات را زیر نظر استادان برجسته بالینی سپری می‌کنند.
+              </p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 rounded-2xl bg-[#F3EFE4]/60 border border-[#E3DFC9]">
+<div class="w-8 h-8 rounded-full bg-[#CADB7F] text-[#27382B] flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">
+              ✓
+            </div>
+<div>
+<h4 class="text-base font-bold text-[#27382B] mb-1">تعهد سرسختانه به رازداری و مرزهای امن</h4>
+<p class="text-xs text-[#6F8073] leading-relaxed">
+                رعایت خطوط قرمز اخلاق درمانی، صیانت از هویت مراجع، و نبود هرگونه تعارض منافع در جلسات آنلاین.
+              </p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 rounded-2xl bg-[#F3EFE4]/60 border border-[#E3DFC9]">
+<div class="w-8 h-8 rounded-full bg-[#CADB7F] text-[#27382B] flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">
+              ✓
+            </div>
+<div>
+<h4 class="text-base font-bold text-[#27382B] mb-1">تحلیل شخصی و تجربه مراجع‌بودن درمانگر</h4>
+<p class="text-xs text-[#6F8073] leading-relaxed">
+                در پارام درمانگرانی حضور دارند که خود فرآیند طولانی روان‌کاوی و درمان شخصی را زیسته‌اند و صندلی مراجع را می‌شناسند.
+              </p>
+</div>
+</div>
+</div>
+<a class="inline-flex items-center gap-2 text-sm font-bold text-[#27382B] border-b-2 border-[#CADB7F] pb-1 hover:text-[#466348] hover:border-[#466348] transition-all" href="https://t.me/ParamContact" rel="noopener noreferrer" target="_blank">
+<span class="">آشنایی با شرایط جذب و استانداردهای درمانی پارام</span>
+<span class="">←</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- END: ClinicalStandards -->
+<!-- BEGIN: JournalSection (Editorial Articles with Warm Aesthetics) -->
+<section class="py-20 lg:py-28 bg-[#F3EFE4] border-b border-[#E3DFC9]/80" id="journal">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4 reveal-on-scroll is-revealed">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8EF] text-[#466348] text-xs font-bold mb-3">
+<span class="">مجله و جستارهای پارام</span>
+<span class="">📖</span>
+</div>
+<h2 class="text-3xl lg:text-4xl font-black text-[#27382B] tracking-tight">
+          برای فهمیدن چیزهایی که همیشه ساده نیستند.
+        </h2>
+</div>
+<p class="text-sm text-[#6F8073] max-w-sm">
+        نوشته‌هایی درباره روان‌کاوی معاصر، اضطراب‌های جهان امروز و پیوند دوباره با خود.
+      </p>
+</div>
+<!-- Article Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal-on-scroll is-revealed">
+<!-- Article 1 -->
+<article class="bg-[#FAF8EF] rounded-3xl border border-[#E3DFC9] p-7 flex flex-col justify-between hover:border-[#CADB7F] hover:shadow-warm transition-all duration-300 group">
+<div>
+<div class="flex items-center justify-between text-xs text-[#7E9654] mb-4 font-semibold">
+<span class="px-2.5 py-1 rounded-full bg-[#EFF6D5] text-[#3F5428]">روان‌کاوی فردی</span>
+<span class="">۶ دقیقه مطالعه</span>
+</div>
+<h3 class="text-lg font-bold text-[#27382B] mb-3 leading-snug group-hover:text-[#466348] transition-colors">
+            چرا احساس گناه پس از تعیین مرزهای شخصی پدیدار می‌شود؟
+          </h3>
+<p class="text-xs text-[#6F8073] leading-relaxed mb-6">
+            بررسی ریشه‌های شکل‌گیری اضطراب جدایی و این که چگونه گفتن «نه» به دیگران در کودکی با خطر از دست دادن مراقبت والدین گره خورده است.
+          </p>
+</div>
+<div class="pt-4 border-t border-[#E3DFC9] flex items-center justify-between text-xs text-[#27382B] font-bold">
+<span class="group-hover:underline decoration-[#CADB7F] underline-offset-4">مطالعه جستار کامل</span>
+<span class="transition-transform group-hover:-translate-x-1.5 text-base">←</span>
+</div>
+</article>
+<!-- Article 2 -->
+<article class="bg-[#FAF8EF] rounded-3xl border border-[#E3DFC9] p-7 flex flex-col justify-between hover:border-[#CADB7F] hover:shadow-warm transition-all duration-300 group">
+<div>
+<div class="flex items-center justify-between text-xs text-[#7E9654] mb-4 font-semibold">
+<span class="px-2.5 py-1 rounded-full bg-[#EFF6D5] text-[#3F5428]">اتاق درمان</span>
+<span class="">۸ دقیقه مطالعه</span>
+</div>
+<h3 class="text-lg font-bold text-[#27382B] mb-3 leading-snug group-hover:text-[#466348] transition-colors">
+            فراتر از همدلی صوری: درمانگر در سکوت‌های جلسه چه می‌شنود؟
+          </h3>
+<p class="text-xs text-[#6F8073] leading-relaxed mb-6">
+            نگاهی موشکافانه به زبان بدن، فاصله‌گذاری واژه‌ها و مکث‌های ناخودآگاه؛ و تفاوت بنیادین شنیدن بالینی با یک گفت‌وگوی دوستانه.
+          </p>
+</div>
+<div class="pt-4 border-t border-[#E3DFC9] flex items-center justify-between text-xs text-[#27382B] font-bold">
+<span class="group-hover:underline decoration-[#CADB7F] underline-offset-4">مطالعه جستار کامل</span>
+<span class="transition-transform group-hover:-translate-x-1.5 text-base">←</span>
+</div>
+</article>
+<!-- Article 3 -->
+<article class="bg-[#FAF8EF] rounded-3xl border border-[#E3DFC9] p-7 flex flex-col justify-between hover:border-[#CADB7F] hover:shadow-warm transition-all duration-300 group">
+<div>
+<div class="flex items-center justify-between text-xs text-[#7E9654] mb-4 font-semibold">
+<span class="px-2.5 py-1 rounded-full bg-[#EFF6D5] text-[#3F5428]">دلبستگی و رابطه</span>
+<span class="">۱۰ دقیقه مطالعه</span>
+</div>
+<h3 class="text-lg font-bold text-[#27382B] mb-3 leading-snug group-hover:text-[#466348] transition-colors">
+            نقش تروماهای کهنه در الگوهای تکراری انتخاب شریک عاطفی
+          </h3>
+<p class="text-xs text-[#6F8073] leading-relaxed mb-6">
+            چرا ناخودآگاه به سمت آدم‌هایی کشیده می‌شویم که همان زخم‌های کهنه کودکی را برایمان زنده می‌کنند؟ راه خروج از این چرخه کجاست؟
+          </p>
+</div>
+<div class="pt-4 border-t border-[#E3DFC9] flex items-center justify-between text-xs text-[#27382B] font-bold">
+<span class="group-hover:underline decoration-[#CADB7F] underline-offset-4">مطالعه جستار کامل</span>
+<span class="transition-transform group-hover:-translate-x-1.5 text-base">←</span>
+</div>
+</article>
+</div>
+<!-- Instagram Page Prompt -->
+<div class="mt-12 p-6 rounded-3xl bg-[#FAF8EF] border border-[#CADB7F] flex flex-col sm:flex-row items-center justify-between gap-4 reveal-on-scroll is-revealed">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-[#CADB7F] flex items-center justify-center text-xl">
+          📸
+        </div>
+<div>
+<h4 class="text-sm font-bold text-[#27382B]">پادکست‌ها، برش‌ها و محتوای روزانه در اینستاگرام پارام</h4>
+<p class="text-xs text-[#6F8073]">به جمع ۲۳ هزار نفری ما در اینستاگرام بپیوندید: <span class="font-mono text-[#27382B]" dir="ltr">@parampsy</span></p>
+</div>
+</div>
+<a class="px-5 py-2.5 rounded-full bg-[#27382B] text-[#FAF8EF] text-xs font-bold hover:bg-[#466348] transition-colors shrink-0" href="https://instagram.com/parampsy" rel="noopener noreferrer" target="_blank">
+        مشاهده صفحه اینستاگرام
+      </a>
+</div>
+</div>
+</section>
+<!-- END: JournalSection -->
+<!-- BEGIN: FinalCTA (Warm Botanical Green Banner with Pistachio Highlights) -->
+<section class="py-20 lg:py-28 bg-[#FAF8EF]">
+<div class="max-w-5xl mx-auto px-6 lg:px-12">
+<div class="bg-[#27382B] text-[#FAF8EF] rounded-4xl p-10 sm:p-14 lg:p-16 text-center relative overflow-hidden shadow-warm-lg reveal-on-scroll is-revealed">
+<!-- Decorative Organic Light Blobs -->
+<div class="absolute -top-20 -left-20 w-72 h-72 bg-[#CADB7F]/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-20 -right-20 w-72 h-72 bg-[#A3B86C]/15 rounded-full blur-3xl pointer-events-none"></div>
+<div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
+<!-- Logo Badge -->
+<div class="w-14 h-14 rounded-full bg-[#FAF8EF]/10 border border-[#CADB7F]/40 flex items-center justify-center mb-6 p-2 text-[#CADB7F]">
+<svg class="w-full h-full fill-current" viewBox="0 0 100 100">
+<path d="M22 65V35C22 32 24 30 27 30C30 30 32 32 32 35V65C32 68 30 70 27 70C24 70 22 68 22 65Z"></path>
+<path d="M42 65V35C42 32 44 30 47 30C50 30 52 32 52 35V65C52 68 50 70 47 70C44 70 42 68 42 65Z"></path>
+<path d="M42 65H68C72 65 76 62 76 58V45C76 40 72 38 68 38H60" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"></path>
+<circle cx="48" cy="79" r="3.5"></circle>
+<circle cx="58" cy="79" r="3.5"></circle>
+<circle cx="68" cy="79" r="3.5"></circle>
+</svg>
+</div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#CADB7F]/20 text-[#CADB7F] text-xs font-bold mb-4">
+<span class="">پارام؛ برای تمام تکه‌های تو</span>
+<span class="">🧩</span>
+</div>
+<h2 class="text-2xl sm:text-3xl lg:text-4xl font-black mb-4 leading-snug">
+          برای شروع، لازم نیست همه‌چیز را از قبل بدانی.
+        </h2>
+<p class="text-[#FAF8EF]/80 text-sm sm:text-base leading-relaxed mb-8 font-light max-w-lg">
+          اگر برای انتخاب مسیر یا پیدا کردن درمانگر سازگار با نیازت تردید داری، تیم پذیرش پارام در کنارت است تا در فضایی آرام، صبورانه و کاملاً محرمانه دغدغه‌هایت را بشنود.
+        </p>
+<!-- CTA Buttons -->
+<div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+<a class="w-full sm:w-auto px-8 py-4 rounded-full bg-[#CADB7F] text-[#27382B] font-bold text-sm hover:bg-[#E2EEAC] transition-all duration-300 shadow-md transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2" href="https://t.me/ParamContact" rel="noopener noreferrer" target="_blank">
+<span class="">شروع ارتباط و رزرو وقت</span>
+<span class="">←</span>
+</a>
+<a class="w-full sm:w-auto px-6 py-4 rounded-full border border-[#FAF8EF]/30 text-xs sm:text-sm text-[#FAF8EF] hover:bg-[#FAF8EF]/10 transition-colors flex items-center justify-center gap-2" href="https://t.me/ParamContact" rel="noopener noreferrer" target="_blank">
+<span class="">ارتباط در تلگرام:</span>
+<span class="font-mono font-bold text-[#CADB7F]" dir="ltr">@ParamContact</span>
+</a>
+</div>
+<span class="text-[11px] text-[#FAF8EF]/60 mt-6 block font-light">
+          پاسخگویی دلسوزانه و محرمانه همه‌روزه توسط کارشناسان پذیرش بالینی
+        </span>
+</div>
+</div>
+</div>
+</section>
+<!-- END: FinalCTA -->
+</main>
+<!-- BEGIN: MainFooter -->
+<footer class="bg-[#F3EFE4] border-t border-[#E3DFC9] pt-16 pb-12 text-[#4A5B4E]">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-[#E3DFC9]">
+<!-- Brand Descriptor Column -->
+<div class="md:col-span-5 flex flex-col items-start">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-9 h-9 rounded-full bg-[#A3B86C] text-[#FAF8EF] flex items-center justify-center p-1.5 shadow-sm">
+<svg class="w-full h-full fill-current" viewBox="0 0 100 100">
+<path d="M22 65V35C22 32 24 30 27 30C30 30 32 32 32 35V65C32 68 30 70 27 70C24 70 22 68 22 65Z"></path>
+<path d="M42 65V35C42 32 44 30 47 30C50 30 52 32 52 35V65C52 68 50 70 47 70C44 70 42 68 42 65Z"></path>
+<path d="M42 65H68C72 65 76 62 76 58V45C76 40 72 38 68 38H60" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"></path>
+<circle cx="48" cy="79" r="3.5"></circle>
+<circle cx="58" cy="79" r="3.5"></circle>
+<circle cx="68" cy="79" r="3.5"></circle>
+</svg>
+</div>
+<span class="font-black text-2xl text-[#27382B]">پارام</span>
+</div>
+<p class="text-sm text-[#6F8073] leading-relaxed max-w-sm mb-4">
+          پلتفرم تخصصی سلامت روان و روان‌درمانی آنلاین. متعهد به پیوند دادن مراجعان با درمانگران شایسته و دارای صلاحیت در فضایی امن، بالینی و معنادار.
+        </p>
+<div class="inline-flex items-center gap-1.5 text-xs text-[#466348] font-bold bg-[#EFF6D5] px-3 py-1 rounded-full border border-[#CADB7F]">
+<span class="">🧩</span>
+<span class="">«پارام؛ برای تمام تکه‌های تو»</span>
+</div>
+</div>
+<!-- Quick Links -->
+<div class="md:col-span-3">
+<h4 class="text-xs font-black text-[#27382B] tracking-wider uppercase mb-4">دسترسی سریع</h4>
+<ul class="space-y-2.5 text-xs text-[#6F8073]">
+<li class=""><a class="hover:text-[#27382B] transition-colors" href="#about">داستان پارام</a></li>
+<li class=""><a class="hover:text-[#27382B] transition-colors" href="#approach">مسیر انتخاب درمانگر</a></li>
+<li class=""><a class="hover:text-[#27382B] transition-colors" href="#services">حیطه‌های تخصصی</a></li>
+<li class=""><a class="hover:text-[#27382B] transition-colors" href="#standards">استانداردهای بالینی و سوپرویژن</a></li>
+<li class=""><a class="hover:text-[#27382B] transition-colors" href="#journal">مجله تحلیلی روان</a></li>
+</ul>
+</div>
+<!-- Ethics & Privacy -->
+<div class="md:col-span-2">
+<h4 class="text-xs font-black text-[#27382B] tracking-wider uppercase mb-4">اخلاق و رازداری</h4>
+<ul class="space-y-2.5 text-xs text-[#6F8073]">
+<li class=""><a class="hover:text-[#27382B] transition-colors" href="#">منشور حقوق مراجعان</a></li>
+<li class=""><a class="hover:text-[#27382B] transition-colors" href="#">حفاظت از حریم داده‌ها</a></li>
+<li class=""><a class="hover:text-[#27382B] transition-colors" href="#">شرایط مشاوره آنلاین</a></li>
+<li class=""><a class="hover:text-[#27382B] transition-colors" href="#">پروتکل سوپرویژن</a></li>
+</ul>
+</div>
+<!-- Direct Contact & Socials -->
+<div class="md:col-span-2">
+<h4 class="text-xs font-black text-[#27382B] tracking-wider uppercase mb-4">راه‌های ارتباطی</h4>
+<ul class="space-y-3 text-xs text-[#6F8073]">
+<li class="">
+<a class="hover:text-[#27382B] transition-colors flex items-center gap-1.5" href="https://t.me/ParamContact" rel="noopener noreferrer" target="_blank">
+<span class="">تلگرام پذیرش:</span>
+<span class="font-mono text-[#27382B] font-bold" dir="ltr">@ParamContact</span>
+</a>
+</li>
+<li class="">
+<a class="hover:text-[#27382B] transition-colors flex items-center gap-1.5" href="https://instagram.com/parampsy" rel="noopener noreferrer" target="_blank">
+<span class="">اینستاگرام:</span>
+<span class="font-mono text-[#27382B] font-bold" dir="ltr">@parampsy</span>
+</a>
+</li>
+<li class="text-[#7E9654] font-medium pt-1">
+            مشاوره آنلاین در بستر امن اختصاصی
+          </li>
+</ul>
+</div>
+</div>
+<!-- Copyright Bottom Bar -->
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#6F8073] gap-4">
+<div class="">
+        © تمامی حقوق برای پلتفرم روان‌درمانی «پارام» محفوظ است.
+      </div>
+<div class="font-medium text-[#466348]">
+        طراحی‌شده با احترام عمیق به شأن انسانی و سلامت روان.
+      </div>
+</div>
+</div>
+</footer>
+<!-- END: MainFooter -->
+<!-- Embedded Micro-Interactions Script -->
+<script data-purpose="interactions">
+  // 1. Scroll Reveal with IntersectionObserver
+  document.addEventListener('DOMContentLoaded', () => {
+    const reveals = document.querySelectorAll('.reveal-on-scroll');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      rootMargin: '0px 0px -50px 0px',
+      threshold: 0.15
+    });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // 2. Interactive Stepper Data
+    const stepsData = {
+      1: {
+        tag: 'مرحله اول فرآیند',
+        title: 'شناخت نیازها، ترجیحات و بستر فردی شما',
+        icon: '💬',
+        badge: '۰۱',
+        description: 'در نخستین مکالمه با همکاران پذیرش پارام، شما نیازی به دانستن اصطلاحات تخصصی روان‌شناسی ندارید. کافی است از آنچه شما را به فکر درمان انداخته، تجارب گذشته‌تان از اتاق مشاوره، ترجیح جنسیت یا بازه زمانی دلخواه‌تان بگویید. این گفت‌وگو به ما امکان می‌دهد تصویر واقعی‌تری از اولویت‌های شما داشته باشیم.',
+        bullets: [
+          'امکان مطرح کردن ترجیحات زبانی، زمانی و اقتصادی',
+          'کاملاً رایگان، محرمانه و بدون الزام به رزرو فوری',
+          'پاسخگویی سریع در تلگرام و بسترهای پیام‌رسان'
+        ]
+      },
+      2: {
+        tag: 'مرحله دوم فرآیند',
+        title: 'بررسی تناسب تخصصی و رویکردی با تیم بالینی',
+        icon: '🔍',
+        badge: '۰۲',
+        description: 'تیم بالینی پارام بر اساس نوع مسئله شما (اضطراب، افسردگی، تعارض زناشویی، بحران‌های هویت یا تروما)، متناسب‌ترین درمانگر را که در آن حیطه آموزش‌های تخصصی و سوپرویژن مستمر دیده است، پیشنهاد می‌دهد تا بالاترین هماهنگی ممکن شکل گیرد.',
+        bullets: [
+          'انطباق دقیق با رویکردهای تحلیلی، اگزیستانسیال یا شناختی',
+          'معرفی سوابق تحصیلی، پروانه بالینی و تخصص درمانگر',
+          'احترام کامل به حق انتخاب و رضایت آگاهانه مراجع'
+        ]
+      },
+      3: {
+        tag: 'مرحله سوم فرآیند',
+        title: 'شروع آگاهانه جلسات و پایش پیوسته اتحاد درمانی',
+        icon: '🌱',
+        badge: '۰۳',
+        description: 'جلسات آنلاین شما در محیطی امن و بدون حواس‌پرتی آغاز می‌شوند. پس از جلسات اولیه، تیم پارام همراه شماست تا اطمینان یابد رابطه درمانی در جهتی آرام‌بخش و مؤثر در حال پیشرفت است و احساس امنیت کامل دارید.',
+        bullets: [
+          'بستر ویدیویی اختصاصی، رمزنگاری‌شده و پایدار',
+          'امکان تغییر درمانگر در صورت عدم شکل‌گیری حس هماهنگی',
+          'پشتیبانی فنی و هماهنگی مداوم زمان جلسات'
+        ]
+      }
+    };
+
+    const stepButtons = document.querySelectorAll('.step-btn');
+    const stepDetailCard = document.getElementById('stepDetailCard');
+    const stepBadgeIcon = document.getElementById('stepBadgeIcon');
+    const stepNumberTag = document.getElementById('stepNumberTag');
+    const stepTitlePreview = document.getElementById('stepTitlePreview');
+    const stepNumberBadge = document.getElementById('stepNumberBadge');
+    const stepDescriptionPreview = document.getElementById('stepDescriptionPreview');
+    const stepBulletsContainer = document.getElementById('stepBullets');
+
+    stepButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const stepNum = btn.getAttribute('data-step');
+        const data = stepsData[stepNum];
+
+        // Reset states
+        stepButtons.forEach(b => {
+          b.classList.remove('bg-[#EFF6D5]', 'border-[#CADB7F]', 'shadow-sm');
+          b.classList.add('bg-white/60', 'border-[#E3DFC9]');
+          const badge = b.querySelector('.rounded-full');
+          if (badge) {
+            badge.classList.remove('bg-white/70', 'text-[#466348]');
+            badge.classList.add('bg-[#FAF8EF]', 'text-[#6F8073]');
+          }
+        });
+
+        // Active state
+        btn.classList.add('bg-[#EFF6D5]', 'border-[#CADB7F]', 'shadow-sm');
+        btn.classList.remove('bg-white/60', 'border-[#E3DFC9]');
+        const badge = btn.querySelector('.rounded-full');
+        if (badge) {
+          badge.classList.add('bg-white/70', 'text-[#466348]');
+          badge.classList.remove('bg-[#FAF8EF]', 'text-[#6F8073]');
+        }
+
+        // Animate content swap
+        stepDetailCard.style.opacity = '0.4';
+        setTimeout(() => {
+          stepBadgeIcon.textContent = data.icon;
+          stepNumberTag.textContent = data.tag;
+          stepTitlePreview.textContent = data.title;
+          stepNumberBadge.textContent = data.badge;
+          stepDescriptionPreview.textContent = data.description;
+
+          stepBulletsContainer.innerHTML = data.bullets.map(b => `
+            <div class="flex items-center gap-2.5 text-xs text-[#27382B] font-semibold">
+              <span class="w-2 h-2 rounded-full bg-[#7E9654]"></span>
+              <span>${b}</span>
+            </div>
+          `).join('');
+
+          stepDetailCard.style.opacity = '1';
+        }, 150);
+      });
+    });
+  });
+
+  // 3. Service Accordion Handler
+  function toggleService(index) {
+    const items = document.querySelectorAll('.service-item');
+    items.forEach((item, idx) => {
+      const body = item.querySelector('.service-body');
+      const arrow = item.querySelector('.arrow-icon');
+      if (idx === index) {
+        const isHidden = body.classList.contains('hidden');
+        if (isHidden) {
+          body.classList.remove('hidden');
+          arrow.style.transform = 'rotate(180deg)';
+          arrow.classList.add('bg-[#CADB7F]');
+        } else {
+          body.classList.add('hidden');
+          arrow.style.transform = 'rotate(0deg)';
+          arrow.classList.remove('bg-[#CADB7F]');
+        }
+      } else {
+        body.classList.add('hidden');
+        arrow.style.transform = 'rotate(0deg)';
+        arrow.classList.remove('bg-[#CADB7F]');
+      }
+    });
+  }
+
+  // 4. Header Dynamic Glass Effect on Scroll
+  window.addEventListener('scroll', () => {
+    const header = document.getElementById('mainHeader');
+    if (window.scrollY > 30) {
+      header.classList.add('shadow-sm', 'bg-[#FAF8EF]/95');
+    } else {
+      header.classList.remove('shadow-sm', 'bg-[#FAF8EF]/95');
+    }
+  });
+</script>
+
+
+</body></html>
