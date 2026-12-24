@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth dark" id="html-tag">
+<head>
+    <!-- ابزار موقت برای عیب‌یابی و دیدن کنسول در گوشی -->
+    <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
+    <script>eruda.init();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رانو | دستیار هوشمند مدیریت هزینه‌های خودرو و موتورسیکلت</title>
+    
+    <!-- Google Fonts: Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#2563EB',
+                            dark: '#1D4ED8',
+                            light: '#DBEAFE',
+                        },
+                        greenRano: '#16A34A',
+                        orangeRano: '#EA580C',
+                        redRano: '#DC2626',
+                    },
+                    fontFamily: {
+                        vazir: ['Vazirmatn', 'sans-serif'],
+                    },
+                    animation: {
+                        'float-phone': 'floatPhone 6s ease-in-out infinite',
+                        'blob-slow': 'blobMove 12s ease-in-out infinite',
+                        'blob-reverse': 'blobMoveReverse 16s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        floatPhone: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-15px) rotate(1.5deg)' },
+                        },
+                        blobMove: {
+                            '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -40px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
+                        },
+                        blobMoveReverse: {
+                            '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '50%': { transform: 'translate(-30px, 30px) scale(1.15)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Alpine.js CDN for States & Calculations -->
+    <script defer src="alpine.min.js"></script>
+
+    <!-- GSAP for Smooth Parallax Scroll & Entrances -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <!-- Safe Global Persian number formatter that never crashes or loses scope on mobile browsers -->
+    <script>
+        function formatPersian(num) {
+            if (num === undefined || num === null || isNaN(num)) return '۰';
+            let str = Math.round(num).toString();
+            str = str.replace(/\B(?=(\d{3})+(?!\d))/g, '،');
+            const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+            return str.replace(/[0-9]/g, w => persianDigits[parseInt(w)]);
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        .glow-primary {
+            box-shadow: 0 0 30px -5px rgba(37, 99, 235, 0.4);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        [x-cloak] { 
+            display: none !important; 
+        }
+
+        /* Clean Hide of Browser Number Input Spinners */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        
+        /* 100% Fail-safe Scroll Animation Classes */
+        .reveal-on-scroll {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Apply entry animation state only if JavaScript is supported */
+        .js-enabled .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .js-enabled .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Tech-Grid Pattern Background */
+        .bg-grid-tech {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        }
+
+        /* 3D Spotlight Hover Cards Style */
+        .spotlight-card {
+            position: relative;
+            transform-style: preserve-3d;
+            will-change: transform, box-shadow;
+        }
+        
+        .spotlight-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(37, 99, 235, 0.08),
+                transparent 45%
+            );
+            border-radius: inherit;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .spotlight-card:hover::before {
+            opacity: 1;
+        }
+        html, body {
+            max-width: 100% !important;
+            overflow-x: hidden !important;
+            position: relative;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body 
+    x-data="{ 
+        fare: 180000, 
+        timeToPassenger: 0, 
+        tripTime: 25, 
+        platform: 'tapsi', 
+        traffic: 'highway',
+        mockupVehicle: 'quick', 
+        vehicleDropdownOpen: false,
+        
+        calculateProfit() {
+            const currentFare = Number(this.fare) || 0;
+            const commRate = this.platform === 'snapp' ? 0.15 : 0.165;
+            const commission = currentFare * commRate;
+            
+            // Dynamic depreciation rate based on chosen mockup vehicle
+            const baseCostPerKm = this.mockupVehicle === 'quick' ? 1438 : 8866;
+            
+            // Average Speeds (km/min) depending on Route Condition
+            let speed = 0.5; // City speed (30 km/h)
+            if (this.traffic === 'highway') speed = 1.16; // Highway (70 km/h)
+            if (this.traffic === 'heavy') speed = 0.2; // Heavy traffic (12 km/h)
+            
+            const pickupDistance = this.timeToPassenger * speed;
+            const tripDistance = this.tripTime * speed;
+            const totalDistance = pickupDistance + tripDistance;
+            
+            const depreciationCost = totalDistance * baseCostPerKm;
+            const netProfit = currentFare - commission - depreciationCost;
+            const netProfitRounded = Math.round(netProfit);
+            
+            let rating = 'OK';
+            let ratingColor = 'text-orange-400 bg-orange-950/40 border-orange-900/40 border-2';
+            let ratingText = 'معمولی (سود مرزی)';
+            
+            if (totalDistance > 0) {
+                const profitPerKm = netProfit / totalDistance;
+                if (profitPerKm > 3500) {
+                    rating = 'Great';
+                    ratingColor = 'text-green-400 bg-green-950/40 border-green-900/40 border-2 shadow-lg shadow-green-500/5';
+                    ratingText = 'بسیار به‌صرفه (ارزش قبول بالا)';
+                } else if (profitPerKm < 1500) {
+                    rating = 'Bad';
+                    ratingColor = 'text-red-400 bg-red-950/40 border-red-900/40 border-2';
+                    ratingText = 'غیربهینه یا ضررده (رد پیشنهاد)';
+                }
+            }
+            
+            return {
+                netProfit: formatPersian(netProfitRounded),
+                commission: formatPersian(Math.round(commission)),
+                depreciationCost: formatPersian(Math.round(depreciationCost)),
+                totalDistance: formatPersian(totalDistance),
+                ratingText,
+                ratingColor,
+                rating
+            };
+        }
+    }" 
+    class="bg-[#060D15] text-slate-100 transition-colors duration-300 overflow-x-hidden antialiased selection:bg-primary selection:text-white bg-grid-tech"
+>
+
+    <!-- Interactive Glowing Blobs (Moving with Mouse Parallax) -->
+    <div id="blob-1" class="absolute top-24 left-10 w-[450px] h-[450px] bg-primary/10 rounded-full blur-[110px] pointer-events-none transition-transform duration-700 ease-out z-0"></div>
+    <div id="blob-2" class="absolute top-[900px] right-20 w-[500px] h-[500px] bg-purple-600/5 rounded-full blur-[130px] pointer-events-none transition-transform duration-1000 ease-out z-0"></div>
+
+    <!-- Sticky Header Navigation (Flat & Bug-Free Sizing on Mobile) -->
+    <header class="fixed top-0 left-0 right-0 z-40 border-b border-slate-800/80" style="background-color: rgba(6, 13, 21, 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
+        <div class="flex items-center justify-between h-16 px-4 md:px-8 max-w-7xl mx-auto w-full">
+            
+            <!-- Brand Logo (Right) -->
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-primary to-indigo-600 flex items-center justify-center glow-primary transform hover:scale-105 transition-transform duration-300 overflow-hidden">
+                    <img src="icon.png" alt="رانو" class="w-full h-full object-contain">
+                </div>
+                <span class="text-xl font-black bg-gradient-to-l from-primary via-indigo-500 to-indigo-600 bg-clip-text text-transparent">رانو</span>
+            </div>
+
+            <!-- Action Button (Left - Always Visible and Aligned) -->
+            <div class="flex items-center gap-2">
+                <a 
+                    href="https://cafebazaar.ir/app/com.rano.app?ref=share" 
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-1.5 bg-primary hover:bg-primary-dark text-white text-sm font-bold px-5 py-2.5 rounded-xl transition-all duration-300 shadow-lg shadow-primary/20 hover:scale-[1.03] active:scale-95"
+                >
+                    <span>نصب رانو</span>
+                    <i class="fa-solid fa-download text-[10px]"></i>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative pt-28 pb-20 sm:pt-36 sm:pb-32 overflow-hidden bg-[#060D15] border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="text-center mb-10 max-w-3xl mx-auto">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-[1.4] text-white">
+                    کنترل صفر تا صد مخارج ماشین در جیب شما
+                </h2>
+                <p class="text-base sm:text-lg text-slate-300 mt-3 font-medium leading-[1.4]">
+                    از محاسبه دقیق هزینه واقعی هر کیلومتر حرکت تا پایش خودکار استهلاک و مخارج سوخت
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Content -->
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 bg-primary/20 text-primary-light px-4 py-2 rounded-full text-xs font-black border border-primary/20">
+                        <span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span>
+                        <span>نسخه جدید ۱.۰.۰ کاملاً آفلاین و بدون تبلیغات</span>
+                    </div>
+
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium">
+                        رانو نخستین اپلیکیشن تخصصی ایرانی برای ردیابی استهلاک واقعی قطعات، مصرف بنزین سهمیه‌ای و آزاد و همچنین ارزیابی سود خالص سفرهای اسنپ و تپسی بر اساس وضعیت راه‌ها است.
+                    </p>
+
+                    <!-- Hero CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a 
+                            href="https://cafebazaar.ir/app/com.rano.app?ref=share" 
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-primary to-indigo-600 hover:from-primary-dark hover:to-indigo-700 text-white font-bold px-8 py-4 rounded-2xl transition-all duration-300 shadow-xl shadow-primary/30 hover:scale-[1.03] active:scale-95"
+                        >
+                            <span>دانلود رایگان اپلیکیشن</span>
+                            <i class="fa-solid fa-download text-lg animate-bounce"></i>
+                        </a>
+                        <a 
+                            href="#benefits" 
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold px-8 py-4 rounded-2xl transition-all duration-300 hover:scale-[1.03] active:scale-95 border border-slate-700"
+                        >
+                            <span>مشاهده مزایای مالی</span>
+                            <i class="fa-solid fa-chart-line text-lg"></i>
+                        </a>
+                    </div>
+
+                    <!-- Trust metrics -->
+                    <div class="pt-8 border-t border-slate-800 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-indigo-400">۳۴+</div>
+                            <div class="text-xs font-bold text-slate-400">قالب خودروی ایرانی</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-greenRano">۵۴+</div>
+                            <div class="text-xs font-bold text-slate-705">قطعه مصرفی پایه</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-indigo-500">۱۰۰٪</div>
+                            <div class="text-xs font-bold text-slate-705">حفظ حریم خصوصی</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Phone Mockup (With static fallbacks to prevent empty numbers) -->
+                <div class="lg:col-span-5 flex justify-center relative">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-primary/30 via-indigo-500/10 to-transparent blur-3xl rounded-full scale-90 -z-10 animate-pulse"></div>
+                    
+                    <!-- Phone Frame -->
+                    <div class="w-[325px] h-[660px] rounded-[50px] border-8 border-slate-700 bg-[#0B121A] shadow-2xl relative overflow-hidden flex flex-col transition-all duration-500 hover:scale-[1.03] animate-float-phone">
+                        <!-- Camera Notch -->
+                        <div class="absolute top-0 inset-x-0 h-6 bg-slate-700 flex items-center justify-center z-30">
+                            <div class="w-16 h-3 bg-black rounded-full"></div>
+                        </div>
+
+                        <!-- Inside App Screen -->
+                        <div class="flex-1 flex flex-col pt-8 pb-4 px-4 overflow-y-auto no-scrollbar text-right text-slate-100">
+                            
+                            <!-- Dropdown Selector Wrapper -->
+                            <div class="relative mt-2 mb-4">
+                                <button 
+                                    @click="vehicleDropdownOpen = !vehicleDropdownOpen"
+                                    class="w-full flex items-center justify-between bg-slate-900 p-2.5 rounded-2xl border border-slate-800 shadow-sm active:scale-98 transition-all"
+                                >
+                                    <i class="fa-solid fa-chevron-down text-slate-400 text-xs pl-1"></i>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs font-black text-white" x-text="mockupVehicle === 'quick' ? 'کوییک R • ۲۱,۰۰۰ کیلومتر' : 'پراید ۱۳۱ • ۱۴۰,۰۰۰ کیلومتر'">کوییک R • ۲۱,۰۰۰ کیلومتر</span>
+                                        <div class="w-6 h-6 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-xs">
+                                            <i class="fa-solid fa-car"></i>
+                                        </div>
+                                    </div>
+                                </button>
+                                
+                                <!-- Dropdown options -->
+                                <div 
+                                    x-show="vehicleDropdownOpen" 
+                                    @click.away="vehicleDropdownOpen = false"
+                                    class="absolute left-0 right-0 mt-1 bg-slate-900 border border-slate-800 rounded-2xl shadow-xl z-30 overflow-hidden"
+                                    x-cloak
+                                >
+                                    <button 
+                                        @click="mockupVehicle = 'quick'; vehicleDropdownOpen = false" 
+                                        class="w-full text-right px-4 py-3 text-xs font-bold hover:bg-slate-800 border-b border-slate-800 block text-white"
+                                    >
+                                        کوییک R • ۲۱,۰۰۰ کیلومتر
+                                    </button>
+                                    <button 
+                                        @click="mockupVehicle = 'pride'; vehicleDropdownOpen = false" 
+                                        class="w-full text-right px-4 py-3 text-xs font-bold hover:bg-slate-800 block text-white"
+                                    >
+                                        پراید ۱۳۱ • ۱۴۰,۰۰۰ کیلومتر
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Cost card with static fallbacks -->
+                            <div class="rounded-3xl bg-slate-900 p-5 border border-slate-800 text-white shadow-sm relative overflow-hidden mb-4">
+                                <span class="text-[10px] text-slate-400 block mb-1 font-bold">هزینه هر کیلومتر</span>
+                                
+                                <div class="flex items-baseline justify-between">
+                                    <span class="text-[11px] text-slate-400 font-bold">تومان / کیلومتر</span>
+                                    <div class="flex items-baseline gap-1">
+                                        <!-- Animated Cost display with robust static fallback -->
+                                        <span 
+                                            :class="mockupVehicle === 'quick' ? 'text-greenRano' : 'text-redRano'" 
+                                            class="text-4xl font-black tracking-tight transition-colors duration-300" 
+                                            x-text="mockupVehicle === 'quick' ? '۱,۴۳۸' : '۸,۸۶۶'"
+                                        >۱,۴۳۸</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Status Badge -->
+                                <div class="mt-4 flex justify-end">
+                                    <template x-if="mockupVehicle === 'quick'">
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-950/40 text-green-400 text-[10px] font-black border border-green-900/30">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            <span>قطعات سالم</span>
+                                        </span>
+                                    </template>
+                                    <template x-if="mockupVehicle === 'pride'">
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-950/40 text-red-400 text-[10px] font-black border border-red-900/30">
+                                            <i class="fa-solid fa-triangle-exclamation"></i>
+                                            <span>نیاز به تعویض</span>
+                                        </span>
+                                    </template>
+                                </div>
+                            </div>
+
+                            <!-- Register Actions layout exactly mirroring app screenshot -->
+                            <div class="grid grid-cols-2 gap-3 mb-4">
+                                <!-- Fuel -->
+                                <div class="bg-gradient-to-br from-[#0E1A2A] to-[#09111C] p-3.5 rounded-3xl border border-blue-950 flex flex-col justify-between h-20 shadow-sm">
+                                    <div class="flex justify-between items-center">
+                                        <i class="fa-solid fa-chevron-left text-slate-500 text-[9px]"></i>
+                                        <div class="w-6 h-6 rounded-full bg-[#182F52] text-[#4290F5] flex items-center justify-center text-xs">
+                                            <i class="fa-solid fa-droplet"></i>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="block text-xs font-black text-white">ثبت سوخت</span>
+                                        <span class="block text-[8px] text-slate-400 mt-0.5">مصرف و هزینه سوخت</span>
+                                    </div>
+                                </div>
+
+                                <!-- Part -->
+                                <div class="bg-gradient-to-br from-[#21140E] to-[#170E0A] p-3.5 rounded-3xl border border-orange-950 flex flex-col justify-between h-20 shadow-sm">
+                                    <div class="flex justify-between items-center">
+                                        <i class="fa-solid fa-chevron-left text-slate-600 text-[9px]"></i>
+                                        <div class="w-6 h-6 rounded-full bg-[#4E2E1C] text-[#E87532] flex items-center justify-center text-xs">
+                                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="block text-xs font-black text-white">ثبت قطعه</span>
+                                        <span class="block text-[8px] text-slate-400 mt-0.5">هزینه تعمیر و نگهداری</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dynamic Lists depending on active vehicle selection -->
+                            <!-- QUICK R: Benzin lists with distinct logs -->
+                            <div x-show="mockupVehicle === 'quick'" x-transition:enter="transition ease-out duration-300" class="space-y-3">
+                                <div class="flex justify-between items-center pr-1">
+                                    <span class="text-[10px] font-bold text-slate-400">آخرین سوخت‌گیری‌ها</span>
+                                    <i class="fa-regular fa-clock text-slate-400 text-xs"></i>
+                                </div>
+                                
+                                <!-- Alert info card -->
+                                <div class="bg-slate-900 border border-slate-800/80 p-3 rounded-2xl flex items-center gap-3">
+                                    <div class="w-7 h-7 rounded-full bg-slate-850 flex items-center justify-center text-[#4290F5] text-xs flex-shrink-0">
+                                        <i class="fa-solid fa-gauge-simple-high"></i>
+                                    </div>
+                                    <p class="text-[9px] text-slate-400 font-bold leading-normal text-right">
+                                        برای محاسبه‌ی میانگین مصرف، حداقل دو بار با «باک پر» سوخت‌گیری کنید.
+                                    </p>
+                                </div>
+
+                                <!-- Log Items -->
+                                <div class="space-y-2">
+                                    <div class="bg-slate-900 border border-slate-800/80 p-3.5 rounded-2xl flex items-center justify-between shadow-sm">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-xs font-black text-primary">۳۲ لیتر</span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                        </div>
+                                        <div class="text-left">
+                                            <span class="block text-[10px] font-black text-slate-200">۴۸,۰۰۰ تومان</span>
+                                            <span class="block text-[8px] text-slate-400 mt-0.5">۲۹ خرداد ۱۴۰۵ • ۲۱,۰۰۰ ک‌م</span>
+                                        </div>
+                                    </div>
+                                    <div class="bg-slate-900 border border-slate-800/80 p-3.5 rounded-2xl flex items-center justify-between shadow-sm">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-xs font-black text-primary">۱۵ لیتر</span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                        </div>
+                                        <div class="text-left">
+                                            <span class="block text-[10px] font-black text-slate-200">۴۵,۰۰۰ تومان</span>
+                                            <span class="block text-[8px] text-slate-400 mt-0.5">۱۴ خرداد ۱۴۰۵ • ۲۰,۴۵۰ ک‌م</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PRIDE 131: Needs Inspection lists -->
+                            <div x-show="mockupVehicle === 'pride'" x-transition:enter="transition ease-out duration-300" class="space-y-3" x-cloak>
+                                <div class="flex justify-between items-center pr-1">
+                                    <span class="text-[10px] font-bold text-red-500">نیاز به بررسی</span>
+                                    <i class="fa-solid fa-triangle-exclamation text-red-500 text-xs"></i>
+                                </div>
+
+                                <!-- Warnings List with defined borders -->
+                                <div class="space-y-2">
+                                    <div class="bg-red-950/10 border border-red-900/30 p-3.5 rounded-2xl flex items-center justify-between">
+                                        <span class="text-[10px] font-black text-red-400">نیاز به تعویض فوری!</span>
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-xs font-black text-slate-100">روغن موتور</span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                                        </div>
+                                    </div>
+                                    <div class="bg-red-950/10 border border-red-900/30 p-3.5 rounded-2xl flex items-center justify-between">
+                                        <span class="text-[10px] font-black text-red-400">نیاز به تعویض فوری!</span>
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-xs font-black text-slate-100">روغن موتور</span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                                        </div>
+                                    </div>
+                                    <div class="bg-red-950/10 border border-red-900/30 p-3.5 rounded-2xl flex items-center justify-between">
+                                        <span class="text-[10px] font-black text-red-400">نیاز به تعویض فوری!</span>
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-xs font-black text-slate-100">فیلتر روغن</span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- App Inner Bottom Nav -->
+                        <div class="h-14 bg-slate-900 border-t border-slate-800 flex items-center justify-around px-2 z-20">
+                            <div class="flex flex-col items-center text-primary text-[10px] font-bold">
+                                <i class="fa-solid fa-house mb-0.5"></i>
+                                <span>داشبورد</span>
+                            </div>
+                            <div class="flex flex-col items-center text-slate-550 text-[10px] font-medium">
+                                <i class="fa-solid fa-car-side mb-0.5"></i>
+                                <span>وسیله نقلیه</span>
+                            </div>
+                            <div class="flex flex-col items-center text-slate-550 text-[10px] font-medium">
+                                <i class="fa-solid fa-calculator mb-0.5"></i>
+                                <span>کرایه‌سنج</span>
+                            </div>
+                            <div class="flex flex-col items-center text-slate-550 text-[10px] font-medium">
+                                <i class="fa-solid fa-gears mb-0.5"></i>
+                                <span>تنظیمات</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem & Solution Section -->
+    <section id="problem-solution" class="py-20 bg-[#0a121d] border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal-section-title">
+                <span class="text-sm font-black text-primary uppercase tracking-wider">هزینه‌های پنهان خودرو در ایران</span>
+                <h2 class="text-2xl sm:text-3xl font-black mt-2 text-white leading-[1.4]">چرا حساب‌وکتاب معمولی دیگر کافی نیست؟</h2>
+                <p class="text-slate-450 mt-4 font-semibold leading-[1.4]">رانندگی مداوم بدون آگاهی از سهم هر کیلومتر از فرسودگی، درآمد واقعی شما را کاهش می‌دهد.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 (Spotlight Interactive Card) -->
+                <div class="reveal-on-scroll spotlight-card bg-[#111927] p-8 rounded-3xl border border-slate-800 shadow-md hover:shadow-2xl hover:shadow-primary/5 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-2xl bg-red-950/40 flex items-center justify-center text-redRano mb-6 border border-red-900/30">
+                        <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">استهلاک نادیده گرفته شده</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed font-medium">
+                        لاستیک‌ها، روغن موتور, گیربکس، دیسک ترمز و شمع‌ها به ازای هر متر رانندگی مستهلک می‌شوند. رانو بر اساس فواصل زمانی مشخص و قیمت بازار ایران، این افت ارزش پنهان را برای شما محاسبه می‌کند.
+                    </p>
+                </div>
+
+                <!-- Card 2 (Spotlight Interactive Card) -->
+                <div class="reveal-on-scroll spotlight-card bg-[#111927] p-8 rounded-3xl border border-slate-800 shadow-sm hover:shadow-2xl hover:shadow-primary/5 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-2xl bg-orange-950/40 flex items-center justify-center text-orangeRano mb-6 border border-orange-900/30">
+                        <i class="fa-solid fa-gas-pump text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">بنزین سهمیه‌ای در برابر بنزین آزاد</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed font-medium">
+                        اختلاف قیمت ۱,۵۰۰ تومانی و ۳,۰۰۰ تومانی سوخت به همراه حجم مصرف بنزین در ترافیک‌های شهری، تحلیل سود واقعی را دشوار می‌کند. رانو این دو منبع سوخت را دقیقاً تفکیک می‌کند.
+                    </p>
+                </div>
+
+                <!-- Card 3 (Spotlight Interactive Card) -->
+                <div class="reveal-on-scroll spotlight-card bg-[#111927] p-8 rounded-3xl border border-slate-800 shadow-sm hover:shadow-xl hover:shadow-primary/5 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-2xl bg-green-950/40 flex items-center justify-center text-greenRano mb-6 border border-green-900/30">
+                        <i class="fa-solid fa-wallet text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">درآمد غیرواقعی رانندگان اسنپ/تپسی</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed font-medium">
+                        دریافت مبالغ به عنوان کرایه همواره نشانه سود مطلق نیست. پس از کسر کمیسیون رسمی پلتفرم‌ها و هزینه استهلاک، برخی از سفرها در عمل با ضرر خالص به اتمام می‌رسند.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Core Features Grid -->
+    <section id="features" class="py-20 relative bg-[#060D15] border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal-section-title">
+                <span class="text-sm font-black text-primary uppercase tracking-wider">ساده، هوشمند و در خدمت راننده</span>
+                <h2 class="text-2xl sm:text-3xl font-black mt-2 text-white leading-[1.4]">امکانات منحصر به‌فرد رانو</h2>
+                <p class="text-slate-400 mt-4 font-semibold leading-[1.4]">قابلیت‌هایی که متناسب با زیرساخت‌ها و نیازهای بومی رانندگان ایرانی توسعه یافته‌اند.</p>
+            </div>
+
+            <!-- Balanced 3-column layout -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Feature 1 -->
+                <div class="reveal-on-scroll spotlight-card bg-[#111927] p-6 rounded-3xl border border-slate-800/80 hover:border-primary transition-all duration-300 group hover:shadow-xl hover:shadow-primary/5">
+                    <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-calculator text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 text-white">استهلاک قطعه به قطعه</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed font-semibold">
+                        سیستم پیشرفته ردیابی قطعات مصرفی بر اساس کارکرد خودرو و تفکیک قطعات حیاتی با قابلیت پیش‌بینی زمان فرسودگی نهایی.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="reveal-on-scroll spotlight-card bg-[#111927] p-6 rounded-3xl border border-slate-800/80 hover:border-primary transition-all duration-300 group hover:shadow-xl hover:shadow-primary/5">
+                    <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bell text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 text-white">یادآورهای بدون مزاحمت</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed font-semibold">
+                        به جای ارسال اعلان‌های آزاردهنده، سیستم وضعیت رنگی قطعات در داخل داشبورد، نیازهای تعمیرات را به آرامی به راننده گوشزد می‌کند.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="reveal-on-scroll spotlight-card bg-[#111927] p-6 rounded-3xl border border-slate-800/80 hover:border-primary transition-all duration-300 group hover:shadow-xl hover:shadow-primary/5">
+                    <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-lock text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 text-white">امنیت و حریم خصوصی مطلق</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed font-semibold">
+                        اپلیکیشن رانو کاملاً آفلاین است، داده‌های مربوط به مسیرها، درآمدها و خودروی شما هرگز به هیچ سرور خارجی ارسال نخواهند شد.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Taxi Mode Spotlight -->
+    <section id="taxi-mode" class="py-20 bg-[#0a121d] border-b border-slate-800/80 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left: Simulator Description & Value Proposition -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-greenRano/10 text-green-400 px-3 py-1.5 rounded-full text-xs font-black border border-greenRano/20">
+                        <i class="fa-solid fa-taxi"></i>
+                        <span>ماژول کرایه‌سنج واقعی رانو</span>
+                    </div>
+
+                    <h2 class="text-2xl sm:text-3xl font-black leading-[1.4] text-white">
+                        سود یا زیان؟ قبل از قبول سفر با کرایه‌سنج تصمیم بگیرید!
+                    </h2>
+
+                    <p class="text-slate-350 leading-relaxed text-sm sm:text-base font-medium">
+                        طراحی ساده و بومی این بخش به شما اجازه می‌دهد تا در چند ثانیه، جزئیات کمیسیون پلتفرم‌ها و ترافیک را شبیه‌سازی کرده و متوجه سود خالص نهایی شوید.
+                    </p>
+
+                    <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-3">
+                        <h4 class="text-sm font-black text-primary flex items-center gap-2">
+                            <i class="fa-solid fa-money-bill-trend-up"></i>
+                            <span>تأثیر مالی استفاده منظم از کرایه‌سنج:</span>
+                        </h4>
+                        <p class="text-xs text-slate-300 leading-relaxed font-semibold">
+                            رانندگان اسنپ و تپسی که به طور مداوم از ابزار محاسباتی رانو برای فیلتر کردن سفرهای خود استفاده می‌کنند، افزایش سود خالص ماهانه تا بیش از **۳۰ درصد** (صرفه‌جویی در استهلاک بی‌هدف) را تجربه می‌کنند.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: High Fidelity App UI Simulation from Screenshot -->
+                <div class="lg:col-span-7">
+                    <!-- Mobilish wrapper -->
+                    <div class="max-w-md mx-auto bg-[#111927] rounded-[36px] p-6 border-4 border-slate-800 shadow-xl relative overflow-hidden">
+                        
+                        <!-- Header Title -->
+                        <div class="text-center mb-6">
+                            <h3 class="text-lg font-black text-white">کرایه‌سنج</h3>
+                        </div>
+
+                        <div class="space-y-4 text-[#F1F5F9]">
+                            
+                            <!-- Platform Switch Tabs -->
+                            <div class="grid grid-cols-2 gap-3">
+                                <!-- Snapp -->
+                                <button 
+                                    @click="platform = 'snapp'"
+                                    :class="platform === 'snapp' ? 'border-primary bg-slate-900 text-white ring-2 ring-primary/20' : 'border-slate-800 bg-slate-900 text-slate-400'"
+                                    class="flex flex-col items-center justify-center py-3.5 px-4 rounded-2xl border transition-all duration-300 shadow-sm"
+                                >
+                                    <span class="text-base font-black text-emerald-500 tracking-wide">Snapp!</span>
+                                    <span class="text-[10px] mt-1 font-bold text-slate-400">کمیسیون ۱۵٪ • مسافت‌محور</span>
+                                </button>
+                                <!-- Tapsi -->
+                                <button 
+                                    @click="platform = 'tapsi'"
+                                    :class="platform === 'tapsi' ? 'border-orangeRano bg-slate-900 text-white ring-2 ring-orangeRano/20' : 'border-slate-800 bg-slate-900 text-slate-400'"
+                                    class="flex flex-col items-center justify-center py-3.5 px-4 rounded-2xl border transition-all duration-300 shadow-sm"
+                                >
+                                    <span class="text-base font-black text-orangeRano tracking-wide">تپسی</span>
+                                    <span class="text-[10px] mt-1 font-bold text-slate-400">کمیسیون ۱۶.۵٪ • زمان‌محور</span>
+                                </button>
+                            </div>
+
+                            <!-- Alert Banner (Depreciation Estimate Alert from Screenshot) -->
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-orange-950/20 border border-orange-900/40 text-orange-300 text-xs font-bold leading-normal">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-screwdriver-wrench text-orange-500"></i>
+                                    <span>هزینه بر اساس تخمین (۱,۴۳۸ ت/کیلومتر) – برای دقت بیشتر تنظیم کن</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-[9px] opacity-70"></i>
+                            </div>
+
+                            <!-- Input Box: Fare Amount (Toman) -->
+                            <div class="space-y-1.5 text-right">
+                                <label class="block text-xs font-black text-slate-400 pr-1">مبلغ کرایه (تومان):</label>
+                                <div class="relative">
+                                    <input 
+                                        type="number" 
+                                        x-model.number="fare"
+                                        value="180000"
+                                        class="w-full pl-16 pr-4 py-3.5 rounded-2xl border border-slate-800 bg-slate-900 text-white font-black text-lg text-left focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all shadow-sm"
+                                    >
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-bold">تومان</span>
+                                </div>
+                            </div>
+
+                            <!-- Option 1: Time to Passenger -->
+                            <div class="space-y-1.5 text-right">
+                                <label class="block text-xs font-black text-slate-400 pr-1">زمان تا مسافر:</label>
+                                <div class="grid grid-cols-5 items-center gap-2 bg-slate-900 p-1 rounded-2xl border border-slate-800">
+                                    <button @click="timeToPassenger = Math.max(0, timeToPassenger + 5)" class="py-2.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-200 hover:bg-slate-700 shadow-sm transition-all border border-slate-700">۵+</button>
+                                    <button @click="timeToPassenger = Math.max(0, timeToPassenger + 1)" class="py-2.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-700 shadow-sm transition-all border border-slate-700">+</button>
+                                    <span class="text-center text-xs font-black text-white" x-text="timeToPassenger + ' دقیقه'">۰ دقیقه</span>
+                                    <button @click="timeToPassenger = Math.max(0, timeToPassenger - 1)" class="py-2.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-700 shadow-sm transition-all border border-slate-700">-</button>
+                                    <button @click="timeToPassenger = Math.max(0, timeToPassenger - 5)" class="py-2.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-700 shadow-sm transition-all border border-slate-700">۵-</button>
+                                </div>
+                            </div>
+
+                            <!-- Option 2: Trip Time -->
+                            <div class="space-y-1.5 text-right">
+                                <label class="block text-xs font-black text-slate-400 pr-1">زمان سفر:</label>
+                                <div class="grid grid-cols-5 items-center gap-2 bg-slate-100 dark:bg-slate-900/60 p-1 rounded-2xl border border-slate-850">
+                                    <button @click="tripTime = Math.max(0, tripTime + 5)" class="py-2.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-700 shadow-sm transition-all border border-slate-700">۵+</button>
+                                    <button @click="tripTime = Math.max(0, tripTime + 1)" class="py-2.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-700 shadow-sm transition-all border border-slate-700">+</button>
+                                    <span class="text-center text-xs font-black text-white" x-text="tripTime + ' دقیقه'">۲۵ دقیقه</span>
+                                    <button @click="tripTime = Math.max(0, tripTime - 1)" class="py-2.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-700 shadow-sm transition-all border border-slate-700">-</button>
+                                    <button @click="tripTime = Math.max(0, tripTime - 5)" class="py-2.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-700 shadow-sm transition-all border border-slate-700">۵-</button>
+                                </div>
+                            </div>
+
+                            <!-- Route Condition Button Selection -->
+                            <div class="space-y-1.5 text-right">
+                                <label class="block text-xs font-black text-slate-400 pr-1">وضعیت مسیر:</label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <!-- Traffic -->
+                                    <button 
+                                        @click="traffic = 'heavy'"
+                                        :class="traffic === 'heavy' ? 'border-primary bg-primary/10 text-primary dark:text-primary-light font-black ring-2 ring-primary/20' : 'border-slate-850 bg-slate-900 text-slate-400 hover:bg-slate-800'"
+                                        class="flex flex-col items-center gap-1.5 p-3 rounded-2xl border text-xs transition-all duration-300 shadow-sm"
+                                    >
+                                        <i class="fa-solid fa-hourglass-half"></i>
+                                        <span>ترافیک سنگین</span>
+                                    </button>
+                                    <!-- City -->
+                                    <button 
+                                        @click="traffic = 'city'"
+                                        :class="traffic === 'city' ? 'border-primary bg-primary/10 text-primary dark:text-primary-light font-black ring-2 ring-primary/20' : 'border-slate-850 bg-slate-900 text-slate-400 hover:bg-slate-800'"
+                                        class="flex flex-col items-center gap-1.5 p-3 rounded-2xl border text-xs transition-all duration-300 shadow-sm"
+                                    >
+                                        <i class="fa-solid fa-building"></i>
+                                        <span>شهری</span>
+                                    </button>
+                                    <!-- Highway -->
+                                    <button 
+                                        @click="traffic = 'highway'"
+                                        :class="traffic === 'highway' ? 'border-primary bg-primary/10 text-primary dark:text-primary-light font-black ring-2 ring-primary/20' : 'border-slate-850 bg-slate-900 text-slate-400 hover:bg-slate-800'"
+                                        class="flex flex-col items-center gap-1.5 p-3 rounded-2xl border text-xs transition-all duration-300 shadow-sm"
+                                    >
+                                        <i class="fa-solid fa-road"></i>
+                                        <span>اتوبان</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Calculations output sheet -->
+                            <div class="mt-4 p-4 rounded-2xl bg-[#0d1527] border border-slate-850 text-right space-y-2.5">
+                                <div class="flex justify-between text-xs text-slate-350 font-bold">
+                                    <span>کمیسیون کسر شده:</span>
+                                    <span class="text-slate-200"><span x-text="calculateProfit().commission">۲۹,۷۰۰</span> تومان</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-red-500 font-bold">
+                                    <span>هزینه استهلاک تخمینی مسیر:</span>
+                                    <span><span x-text="calculateProfit().depreciationCost">۱۵,۵۳۰</span> تومان</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-slate-350 font-bold">
+                                    <span>مسافت تخمینی پیمایش:</span>
+                                    <span class="text-slate-200"><span x-text="calculateProfit().totalDistance">۱۰.۸</span> کیلومتر</span>
+                                </div>
+                                <div class="border-t border-slate-800 pt-2.5 flex justify-between text-sm font-black">
+                                    <span class="text-white">سود خالص نهایی واقعی:</span>
+                                    <span class="text-primary-light"><span x-text="calculateProfit().netProfit">۱۳۴,۷۷۰</span> تومان</span>
+                                </div>
+                                
+                                <div :class="calculateProfit().ratingColor" class="mt-3 p-3 rounded-xl border text-center font-black text-xs transition-all duration-300">
+                                    <span x-text="calculateProfit().ratingText">بسیار به‌صرفه (ارزش قبول بالا)</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Replacement Section: Rano Financial Benefits & Annual Profit -->
+    <section id="benefits" class="py-20 bg-[#060D15] border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal-section-title">
+                <span class="text-sm font-black text-primary uppercase tracking-wider">سودآوری ملموس رانو</span>
+                <h2 class="text-2xl sm:text-3xl font-black mt-2 text-white leading-[1.4]">مزایای مالی و مقدار سودی که با رانو تجربه می‌کنید</h2>
+                <p class="text-slate-400 mt-4 font-semibold leading-[1.4]">با ثبت منظم اطلاعات، این برنامه به طور مداوم مانع خسارت‌های بزرگ مالی شده و کارایی خودرو را بالا می‌برد.</p>
+            </div>
+
+            <!-- Cards styled with solid light-grey bg to separate from the white page background and have clear boundaries -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Benefit 1 -->
+                <div class="reveal-on-scroll spotlight-card bg-[#111927] p-6 rounded-3xl border border-slate-800 hover:shadow-2xl hover:shadow-primary/5 hover:-translate-y-1.5 transition-all duration-500 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-red-950/40 flex items-center justify-center text-redRano mb-5 border border-red-900/30">
+                            <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+                        </div>
+                        <h3 class="text-base font-black text-white mb-2">جلوگیری از خرابی‌های ناگهانی موتور</h3>
+                        <p class="text-xs text-slate-355 leading-relaxed font-semibold">
+                            خرابی تسمه‌تایم یا اتمام ناگهانی روغن می‌تواند موتور را کاملاً بسوزاند. رانو از وقوع این آسیب جلوگیری می‌کند.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 text-right">
+                        <span class="text-[10px] font-bold text-slate-500">میانگین صرفه‌جویی سالانه:</span>
+                        <div class="text-sm font-black text-redRano">۳۰,۰۰۰,۰۰۰+ تومان</div>
+                    </div>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="reveal-on-scroll spotlight-card bg-[#111927] p-6 rounded-3xl border border-slate-800 hover:shadow-2xl hover:shadow-primary/5 hover:-translate-y-1.5 transition-all duration-500 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-green-950/40 flex items-center justify-center text-greenRano mb-5 border border-green-900/30">
+                            <i class="fa-solid fa-calculator text-xl"></i>
+                        </div>
+                        <h3 class="text-base font-black text-white mb-2">بهینه‌سازی سفرهای اسنپ/تپسی</h3>
+                        <p class="text-xs text-slate-355 leading-relaxed font-semibold">
+                            با استفاده منظم از کرایه‌سنج واقعی رانو، سفرهای ضررده یا مرزی را رد کرده و به صورت هوشمند درآمد خالص کارکرد ماهانه را ارتقا دهید.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 text-right">
+                        <span class="text-[10px] font-bold text-slate-500">تأثیر در درآمد خالص:</span>
+                        <div class="text-sm font-black text-greenRano">۳۰٪ افزایش درآمد خالص</div>
+                    </div>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="reveal-on-scroll spotlight-card bg-[#111927] p-6 rounded-3xl border border-slate-800 hover:shadow-2xl hover:shadow-primary/5 hover:-translate-y-1.5 transition-all duration-500 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-blue-950/40 flex items-center justify-center text-primary mb-5 border border-blue-900/30">
+                            <i class="fa-solid fa-gas-pump text-xl"></i>
+                        </div>
+                        <h3 class="text-base font-black text-white mb-2">کشف نوسانات فنی مصرف سوخت</h3>
+                        <p class="text-xs text-slate-355 leading-relaxed font-semibold">
+                            محاسبه میزان بنزین بر اساس روش «باک پر» کثیفی انژکتور، نقص شمع یا سنسورها را قبل از بالا رفتن دائمی مخارج نشان می‌دهد.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 text-right">
+                        <span class="text-[10px] font-bold text-slate-500">کاهش هزینه‌های سوخت:</span>
+                        <div class="text-sm font-black text-primary">سالانه ۳,۰۰۰,۰۰۰+ تومان</div>
+                    </div>
+                </div>
+
+                <!-- Benefit 4 -->
+                <div class="reveal-on-scroll spotlight-card bg-[#111927] p-6 rounded-3xl border border-slate-800 hover:shadow-2xl hover:shadow-primary/5 hover:-translate-y-1.5 transition-all duration-500 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-purple-950/40 flex items-center justify-center text-purple-400 mb-5 border border-purple-900/30">
+                            <i class="fa-solid fa-shield-halved text-xl"></i>
+                        </div>
+                        <h3 class="text-base font-black text-white mb-2">حفظ ارزش بازخرید کلی خودرو</h3>
+                        <p class="text-xs text-slate-355 leading-relaxed font-semibold">
+                            نگهداری اصولی و داشتن گزارش ثبت تمام قطعات، سندی ارزشمند برای سلامت وسیله نقلیه در زمان فروش آن محسوب می‌شود.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 text-right">
+                        <span class="text-[10px] font-bold text-slate-500">ارزش نهایی بازخرید:</span>
+                        <div class="text-sm font-black text-purple-600">حفظ کامل بهای فرسودگی</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Download CTA Section with Glowing Gradient Backings -->
+    <section id="download" class="py-20 bg-gradient-to-tr from-[#081B3F] via-[#050D15] to-[#0A224E] text-white relative overflow-hidden border-t border-slate-800">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(37,99,235,0.2),transparent)] pointer-events-none"></div>
+        
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-8">
+            <div class="w-20 h-20 rounded-3xl bg-white/5 backdrop-blur-md flex items-center justify-center mx-auto shadow-2xl border border-white/10 overflow-hidden">
+                <img src="icon.png" alt="رانو" class="w-full h-full object-contain">
+            </div>
+
+            <div class="max-w-2xl mx-auto space-y-4">
+                <h2 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">رانو را امروز کاملاً رایگان نصب کنید</h2>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    یک ابزار سبک، کاملاً آفلاین و ایمن برای مدیریت دارایی متحرک شما. بدون نیاز به اتصال دائم اینترنت و بدون افشای حریم خصوصی.
+                </p>
+            </div>
+
+            <!-- Download buttons grid with direct Cafe Bazaar links -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-6">
+                <!-- Direct Link -->
+                <a 
+                    href="#" 
+                    class="bg-white/5 hover:bg-white/10 backdrop-blur-md border border-white/10 p-4 rounded-2xl flex items-center justify-center gap-4 transition-all duration-300 hover:scale-[1.03] group active:scale-95"
+                >
+                    <i class="fa-brands fa-android text-3xl text-green-400 group-hover:scale-110 transition-transform"></i>
+                    <div class="text-right">
+                        <span class="block text-[10px] text-slate-400">دانلود مستقیم فایل</span>
+                        <span class="font-black text-sm">نسخه پایدار APK</span>
+                    </div>
+                </a>
+
+                <!-- Bazaar -->
+                <a 
+                    href="https://cafebazaar.ir/app/com.rano.app?ref=share" 
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="bg-white/5 hover:bg-white/10 backdrop-blur-md border border-white/10 p-4 rounded-2xl flex items-center justify-center gap-4 transition-all duration-300 hover:scale-[1.03] group active:scale-95"
+                >
+                    <div class="w-8 h-8 rounded-lg bg-greenRano flex items-center justify-center text-white text-sm font-black group-hover:scale-110 transition-transform">بازار</div>
+                    <div class="text-right">
+                        <span class="block text-[10px] text-slate-400">دانلود از بازار اندروید</span>
+                        <span class="font-black text-sm">کافه بازار</span>
+                    </div>
+                </a>
+
+                <!-- Myket -->
+                <a 
+                    href="#" 
+                    class="bg-white/5 hover:bg-white/10 backdrop-blur-md border border-white/10 p-4 rounded-2xl flex items-center justify-center gap-4 transition-all duration-300 hover:scale-[1.03] group active:scale-95"
+                >
+                    <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white text-sm font-black group-hover:scale-110 transition-transform">مایکت</div>
+                    <div class="text-right">
+                        <span class="block text-[10px] text-slate-400">دانلود مستقیم برنامه</span>
+                        <span class="font-black text-sm">مایکت</span>
+                    </div>
+                </a>
+
+                <!-- Github -->
+                <a 
+                    href="#" 
+                    class="bg-white/5 hover:bg-white/10 backdrop-blur-md border border-white/10 p-4 rounded-2xl flex items-center justify-center gap-4 transition-all duration-300 hover:scale-[1.03] group active:scale-95"
+                >
+                    <i class="fa-brands fa-github text-3xl text-slate-200 group-hover:scale-110 transition-transform"></i>
+                    <div class="text-right">
+                        <span class="block text-[10px] text-slate-400">سورس‌کد و مشارکت</span>
+                        <span class="font-black text-sm">مخزن گیت‌هاب</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-[#03070c] border-t border-slate-200 dark:border-slate-800 py-12 transition-colors duration-300 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                
+                <!-- Col 1 -->
+                <div class="space-y-4 md:col-span-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center overflow-hidden">
+                            <img src="icon.png" alt="رانو" class="w-full h-full object-contain">
+                        </div>
+                        <span class="text-lg font-black bg-gradient-to-l from-primary to-indigo-500 bg-clip-text text-transparent">رانو</span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-sm font-semibold">
+                        رانو ابزاری متعهد به حفظ حریم شخصی و ارائه اطلاعات دقیق و مالی برای بهبود کارکرد حمل‌ونقل و استفاده بهینه از خودروهای ایرانی است.
+                    </p>
+                </div>
+
+                <!-- Col 2 -->
+                <div class="space-y-4">
+                    <h4 class="text-xs font-black text-primary dark:text-primary-light uppercase tracking-wider">بخش‌های وب‌سایت</h4>
+                    <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-400 font-bold">
+                        <li><a href="#hero" class="hover:text-primary transition-colors font-semibold">داشبورد معرفی</a></li>
+                        <li><a href="#features" class="hover:text-primary transition-colors font-semibold">امکانات اصلی</a></li>
+                        <li><a href="#taxi-mode" class="hover:text-primary transition-colors font-semibold">کرایه‌سنج اسنپ/تپسی</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors font-semibold">حریم خصوصی</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 dark:text-slate-400 gap-4">
+                <span>© ۱۴۰۵ تمامی حقوق مادی و معنوی اپلیکیشن متعلق به توسعه‌دهندگان رانو می‌باشد.</span>
+                <div class="flex items-center gap-4 text-base">
+                    <a href="#" class="hover:text-primary transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-primary transition-colors"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#" class="hover:text-primary transition-colors"><i class="fa-regular fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Mouse Parallax Blobs & 3D Tilt Card Physics Scripts -->
+    <script>
+        // Mark that JavaScript is successfully loaded so we can hide and animate elements
+        document.documentElement.classList.add('js-enabled');
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Setup hidden-by-default styling dynamically only if JS is working
+            const revealElements = document.querySelectorAll('.reveal-on-scroll');
+            
+            revealElements.forEach(el => {
+                el.style.opacity = "0";
+                el.style.transform = "translateY(30px)";
+                el.style.transition = "opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)";
+            });
+
+            // Fallback safe Intersection Observer
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const revealCallback = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        entry.target.style.opacity = "1";
+                        entry.target.style.transform = "translateY(0)";
+                        observer.unobserve(entry.target); // Optimize memory
+                    }
+                });
+            };
+
+            const observer = new IntersectionObserver(revealCallback, observerOptions);
+            revealElements.forEach(el => observer.observe(el));
+
+            // --- 1. Interactive Mouse-Move Background Parallax Blobs (Strictly Desktop optimized) ---
+            if (window.innerWidth >= 1024) {
+                const blob1 = document.getElementById('blob-1');
+                const blob2 = document.getElementById('blob-2');
+                
+                let mouseX = 0, mouseY = 0;
+                let blob1X = 0, blob1Y = 0;
+                let blob2X = 0, blob2Y = 0;
+
+                window.addEventListener('mousemove', (e) => {
+                    // Normalize mouse values around window center
+                    mouseX = (e.clientX - window.innerWidth / 2) * 0.08;
+                    mouseY = (e.clientY - window.innerHeight / 2) * 0.08;
+                });
+
+                // Frame-rate friendly inertia smoothing function
+                const animateBlobs = () => {
+                    // Blob 1 follows mouse with a smooth lag (inertia)
+                    blob1X += (mouseX - blob1X) * 0.05;
+                    blob1Y += (mouseY - blob1Y) * 0.05;
+                    blob1.style.transform = `translate(${blob1X}px, ${blob1Y}px)`;
+
+                    // Blob 2 moves in reverse with higher inertia lag
+                    blob2X += (-mouseX - blob2X) * 0.03;
+                    blob2Y += (-mouseY - blob2Y) * 0.03;
+                    blob2.style.transform = `translate(${blob2X}px, ${blob2Y}px)`;
+
+                    requestAnimationFrame(animateBlobs);
+                };
+                requestAnimationFrame(animateBlobs);
+            }
+
+            // --- 2. Interactive 3D Card Tilt & Mouse Spotlighting Effect (Desktop only for max fluid FPS) ---
+            if (window.innerWidth >= 1024) {
+                const tiltCards = document.querySelectorAll('.spotlight-card');
+                
+                tiltCards.forEach(card => {
+                    card.addEventListener('mousemove', (e) => {
+                        const rect = card.getBoundingClientRect();
+                        const x = e.clientX - rect.left; // x coordinate inside the element
+                        const y = e.clientY - rect.top;  // y coordinate inside the element
+
+                        // Calculate percentage offset from center of card
+                        const centerX = rect.width / 2;
+                        const centerY = rect.height / 2;
+                        const rotateX = ((centerY - y) / centerY) * 6; // Max 6deg rotate
+                        const rotateY = ((x - centerX) / centerX) * 6; // Max 6deg rotate
+
+                        // Set custom properties for spotlight positioning
+                        card.style.setProperty('--mouse-x', `${x}px`);
+                        card.style.setProperty('--mouse-y', `${y}px`);
+
+                        // Set 3D transform matrices
+                        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
+                    });
+
+                    card.addEventListener('mouseleave', () => {
+                        // Smoothly reset transformations on mouse exit
+                        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

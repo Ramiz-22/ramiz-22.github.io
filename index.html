@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>رامیز کریمیان — نمونه‌کارها و پروژه‌ها</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #dbeafe;
+      --dark: #0f172a;
+      --dark-blue: #1e3a8a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+    header.hero {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-blue) 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 32px 28px;
+      border-bottom: 4px solid #3b82f6;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #93c5fd;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .subtitle {
+      margin: 10px 0 0;
+      color: #e2e8f0;
+      font-size: 0.96rem;
+      max-width: 680px;
+    }
+    .hero-links {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .hero-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 14px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+    .hero-links a:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+    h2.section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 34px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+    }
+    h2.section-title::after {
+      content: '';
+      height: 1.5px;
+      background: var(--border);
+      flex: 1;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      border-color: #cbd5e1;
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+      direction: ltr;
+      justify-content: flex-end;
+    }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .card p {
+      margin: 10px 0 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .card-link {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .card-link:hover {
+      text-decoration: underline;
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">Full-Stack Developer · Portfolio</div>
+      <h1>رامیز کریمیان</h1>
+      <p class="subtitle">مجموعه پروژه‌های زنده و دموهای آنلاین طراحی و توسعه وب — از فروشگاه‌های هدلس و پلتفرم‌های فول‌استک تا لندینگ‌پیج‌ها و مینی‌اپ‌های کاربردی.</p>
+      <div class="hero-links">
+        <a href="https://github.com/Ramiz-22" target="_blank" rel="noopener">GitHub: Ramiz-22</a>
+        <a href="mailto:ramizkarimian222@gmail.com">ramizkarimian222@gmail.com</a>
+      </div>
+    </header>
+
+    <h2 class="section-title">دموهای میزبانی‌شده روی GitHub Pages</h2>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <h3>فروشگاه پرده ایپک (Ipek)</h3>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Local SEO</span>
+          </div>
+          <p>وب‌سایت معرفی و کاتالوگ ۱۴ صفحه‌ای فروشگاه پرده ایپک با صفحات محصولات، خدمات، وبلاگ و ساختار سئوی محلی.</p>
+        </div>
+        <a class="card-link" href="./ipek/">مشاهده دمو ←</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <h3>لندینگ و رابط کاربری رانو (Rano)</h3>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">Tailwind CSS</span>
+            <span class="tag">Alpine.js</span>
+          </div>
+          <p>صفحه معرفی اپلیکیشن مدیریت هزینه‌های خودرو با طراحی موبایل‌محور، اجرای سبک و تم تیره/روشن خودکار.</p>
+        </div>
+        <a class="card-link" href="./rano/">مشاهده دمو ←</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <h3>مینی‌اپ To-Do پیام‌رسان بله</h3>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Mini App</span>
+          </div>
+          <p>مینی‌اپلیکیشن سبک و سریع ثبت و مدیریت وظایف روزانه، طراحی‌شده برای اجرا داخل پیام‌رسان بله.</p>
+        </div>
+        <a class="card-link" href="./bale-todo/">مشاهده دمو ←</a>
+      </article>
+    </div>
+
+    <h2 class="section-title">سایت‌ها و سرویس‌های زنده (Production)</h2>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <h3>فروشگاه هدلس اکتیونت</h3>
+          <div class="tags">
+            <span class="tag">Next.js</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">REST API</span>
+            <span class="tag">SEO</span>
+          </div>
+          <p>فرانت‌اند هدلس متصل به ووکامرس با همگام‌سازی آنی قیمت و موجودی، اتوماسیون محتوا و ریدایرکت ۳۰۱.</p>
+        </div>
+        <a class="card-link" href="https://activenetco.ir/" target="_blank" rel="noopener">activenetco.ir ←</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <h3>مجله سینمایی فکت‌فیلم</h3>
+          <div class="tags">
+            <span class="tag">Payload CMS 3</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Gemini API</span>
+            <span class="tag">Docker</span>
+          </div>
+          <p>بک‌اند و پایپ‌لاین اتوماسیون کامل تولید و انتشار ۲۴ ساعته محتوای سینمایی روی سایت و تلگرام.</p>
+        </div>
+        <a class="card-link" href="https://factfilm.ir/" target="_blank" rel="noopener">factfilm.ir ←</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <h3>پرتال شرکتی دوزبانه بیزینو</h3>
+          <div class="tags">
+            <span class="tag">Payload CMS 3</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Docker</span>
+          </div>
+          <p>طراحی معماری داده و پنل ادمین دوزبانه (فارسی/انگلیسی) با فرم‌های اختصاصی برای هر بخش سایت.</p>
+        </div>
+        <a class="card-link" href="https://bizeeno.ir/fa" target="_blank" rel="noopener">bizeeno.ir ←</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <h3>وب‌سایت ۵ زبانه FoxyNet</h3>
+          <div class="tags">
+            <span class="tag">Laravel 12</span>
+            <span class="tag">Filament 5</span>
+            <span class="tag">Redis</span>
+            <span class="tag">Docker</span>
+          </div>
+          <p>وب‌سایت شرکتی و بلاگ چندزبانه با پنل مدیریت Filament 5، کشینگ Redis و استقرار کانتینری.</p>
+        </div>
+        <a class="card-link" href="https://foxynet.net" target="_blank" rel="noopener">foxynet.net ←</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <h3>بازی آنلاین چندنفره رد فلگ</h3>
+          <div class="tags">
+            <span class="tag">React</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Socket.IO</span>
+            <span class="tag">Capacitor</span>
+          </div>
+          <p>بازی کارتی بلادرنگ برای وب و اندروید با مدیریت همزمان اتاق‌ها، نوبت‌دهی و تست خودکار Vitest.</p>
+        </div>
+        <a class="card-link" href="https://red-flag-game.onrender.com" target="_blank" rel="noopener">red-flag-game.onrender.com ←</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <h3>ربات و مینی‌اپ یادآور تولد تلگرام</h3>
+          <div class="tags">
+            <span class="tag">Preact</span>
+            <span class="tag">Cloudflare Workers</span>
+            <span class="tag">D1</span>
+            <span class="tag">Grammy</span>
+          </div>
+          <p>مینی وب‌اپ با تقویم شمسی و بک‌اند ابری روی Cloudflare Workers برای ثبت و یادآوری خودکار تولدها.</p>
+        </div>
+        <a class="card-link" href="https://t.me/Birthday_reminderrrr_bot" target="_blank" rel="noopener">مشاهده در تلگرام ←</a>
+      </article>
+    </div>
+
+    <footer>
+      ساخته‌شده توسط رامیز کریمیان · میزبانی‌شده روی GitHub Pages
+    </footer>
+  </div>
+</body>
+</html>
