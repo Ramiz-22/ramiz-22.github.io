@@ -87,82 +87,89 @@
       padding-block: clamp(28px, 4.5vw, 48px) 56px;
     }
 
-    /* Header Card — compact, crisp, warm */
+    /* Header Card — clean two-column editorial split */
     .site-header {
-      background: linear-gradient(to left, #ffffff 72%, #f3f9f9 100%);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-inline-start: 4px solid var(--accent);
       border-radius: var(--radius);
-      padding: clamp(24px, 4vw, 34px) clamp(22px, 4vw, 36px);
+      padding: clamp(24px, 3.8vw, 34px) clamp(22px, 4vw, 36px);
       box-shadow: var(--shadow-card);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 24px 40px;
       animation: header-arrive 0.65s var(--ease-out) both;
     }
 
-    .header-main {
-      flex: 1 1 360px;
+    .header-role {
+      margin: 0 0 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
     }
 
     .site-header h1 {
       margin: 0;
-      font-size: clamp(1.75rem, 3.1vw, 2.25rem);
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
       font-weight: 800;
-      line-height: 1.3;
+      line-height: 1.25;
       letter-spacing: -0.02em;
       color: var(--ink);
     }
 
-    .site-header h1::after {
-      content: '';
-      display: block;
-      inline-size: 52px;
-      block-size: 3px;
-      border-radius: 2px;
-      background: linear-gradient(to left, var(--accent), var(--warm));
-      margin-block-start: 10px;
-      transform-origin: right center;
-      animation: rule-draw 0.7s var(--ease-out) 0.18s both;
-    }
-
     .intro {
       margin: 12px 0 0;
-      max-inline-size: 54ch;
+      max-inline-size: 56ch;
       color: var(--muted);
-      font-size: clamp(0.94rem, 1.3vw, 1rem);
+      font-size: clamp(0.95rem, 1.3vw, 1.02rem);
       line-height: 1.8;
+    }
+
+    .header-contact {
+      border-inline-start: 1px solid #e6e2d9;
+      padding-inline-start: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-inline-size: 240px;
+    }
+
+    .header-contact-label {
+      margin: 0 0 2px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--subtle);
     }
 
     .header-links {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
+      flex-direction: column;
+      gap: 6px;
       margin: 0;
       padding: 0;
       list-style: none;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
     }
 
     .header-links a {
       display: inline-flex;
       align-items: center;
-      padding: 7px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-muted);
+      gap: 9px;
+      padding: 4px 0;
       color: var(--ink);
       font-weight: 500;
       text-decoration: none;
-      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      transition: color 0.16s ease;
+    }
+
+    .header-links a svg {
+      inline-size: 16px;
+      block-size: 16px;
+      flex-shrink: 0;
+      color: var(--accent);
     }
 
     .header-links a:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
       color: var(--accent);
     }
 
@@ -463,22 +470,30 @@
       color: var(--accent);
     }
 
-    @media (max-width: 640px) {
-      .project-grid {
-        gap: 18px;
+    @media (max-width: 760px) {
+      .site-header {
+        grid-template-columns: 1fr;
+        gap: 20px;
       }
 
-      .site-header {
-        align-items: flex-start;
+      .header-contact {
+        border-inline-start: none;
+        padding-inline-start: 0;
+        border-block-start: 1px solid #e6e2d9;
+        padding-block-start: 16px;
+        min-inline-size: 0;
       }
 
       .header-links {
-        inline-size: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px 18px;
       }
+    }
 
-      .header-links a {
-        font-size: 0.82rem;
-        padding: 6px 12px;
+    @media (max-width: 640px) {
+      .project-grid {
+        gap: 18px;
       }
     }
 
@@ -523,16 +538,35 @@
   <div class="container">
     <header class="site-header">
       <div class="header-main">
+        <p class="header-role">طراح و توسعه‌دهنده وب</p>
         <h1>رامیز کریمیان</h1>
         <p class="intro">
-          وب‌سایت، فروشگاه اینترنتی و رابط کاربری می‌سازم — با تمرکز روی سرعت، سادگی و جزئیاتی که تجربه کاربر را بهتر می‌کنند. این‌جا گزیده‌ای از کارهای واقعی و دموهایی است که از طراحی تا اجرا پیش برده‌ام.
+          فروشگاه اینترنتی، سایت شرکتی و اپلیکیشن تحت وب می‌سازم؛ از طراحی ظاهر و تجربه کاربری تا پیاده‌سازی نهایی و تحویل روی سرور.
         </p>
       </div>
-      <ul class="header-links" aria-label="راه‌های ارتباطی">
-        <li><a href="mailto:ramizkarimian222@gmail.com" dir="ltr">ramizkarimian222@gmail.com</a></li>
-        <li><a href="https://github.com/Ramiz-22" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="tel:+989917735761" dir="ltr">+98 991 773 5761</a></li>
-      </ul>
+      <div class="header-contact">
+        <p class="header-contact-label">راه‌های ارتباطی</p>
+        <ul class="header-links" aria-label="راه‌های ارتباطی">
+          <li>
+            <a href="mailto:ramizkarimian222@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <span dir="ltr">ramizkarimian222@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/Ramiz-22" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+              <span>GitHub / Ramiz-22</span>
+            </a>
+          </li>
+          <li>
+            <a href="tel:+989917735761">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.63 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.2a2 2 0 0 1 2.11-.45c.84.3 1.72.51 2.62.63A2 2 0 0 1 22 16.92Z"/></svg>
+              <span dir="ltr">+98 991 773 5761</span>
+            </a>
+          </li>
+        </ul>
+      </div>
     </header>
 
     <main id="projects" class="projects-section" aria-labelledby="projects-heading">
