@@ -3,645 +3,506 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>رامیز کریمیان — توسعه‌دهنده فول‌استک و نمونه‌کارها</title>
-  <meta name="description" content="نمونه‌کارها و پروژه‌های زنده رامیز کریمیان — توسعه وب فول‌استک، فروشگاه‌های هدلس، مینی‌اپ تلگرام و رابط‌های کاربری اختصاصی.">
+  <title>رامیز کریمیان — نمونه‌کارها</title>
+  <meta name="description" content="نمونه‌کارهای طراحی و توسعه وب رامیز کریمیان — فروشگاه اینترنتی، وب‌سایت شرکتی، مجله آنلاین و رابط کاربری.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --primary: #1d4ed8;
-      --primary-dark: #1e3a8a;
-      --primary-soft: #eff6ff;
-      --primary-border: #dbeafe;
-      --dark: #0f172a;
-      --green: #047857;
-      --green-soft: #ecfdf5;
-      --green-border: #a7f3d0;
-      --red: #b91c1c;
-      --red-soft: #fef2f2;
-      --red-border: #fecaca;
-      --amber: #b45309;
-      --amber-soft: #fffbeb;
-      --amber-border: #fde68a;
+      --bg: #fafaf9;
+      --surface: #f4f4f5;
+      --ink: #18181b;
+      --muted: #52525b;
+      --subtle: #71717a;
+      --line: #e4e4e7;
+      --line-strong: #d4d4d8;
+      --radius: 8px;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
     body {
       margin: 0;
       font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--ink);
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+      border-radius: 3px;
     }
 
     .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 26px 18px 64px;
+      inline-size: min(100%, 1120px);
+      margin-inline: auto;
+      padding-inline: clamp(20px, 4vw, 36px);
+      padding-block: clamp(40px, 7vw, 72px) 56px;
     }
 
-    /* Hero */
-    header.hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #1d4ed8 100%);
-      color: #fff;
-      border-radius: 18px;
-      padding: 38px 32px;
-      border-bottom: 4px solid #60a5fa;
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
-      position: relative;
-      overflow: hidden;
+    /* Header */
+    .site-header {
+      padding-block-end: clamp(28px, 5vw, 40px);
+      border-block-end: 1px solid var(--line);
     }
-    header.hero::after {
-      content: '';
-      position: absolute;
-      inset-inline-start: -80px;
-      top: -80px;
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(96, 165, 250, 0.28), transparent 70%);
-      pointer-events: none;
+
+    .site-header h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 3.2vw, 2.3rem);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
     }
-    .hero-content { position: relative; max-width: 760px; }
-    .badge {
+
+    .intro {
+      margin: 10px 0 0;
+      max-inline-size: 56ch;
+      color: var(--muted);
+      font-size: clamp(0.95rem, 1.4vw, 1.03rem);
+      line-height: 1.8;
+    }
+
+    .header-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+      margin-block-start: 20px;
+      padding: 0;
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .header-links li {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-links li:not(:last-child)::after {
+      content: '·';
+      color: var(--line-strong);
+      user-select: none;
+    }
+
+    .header-links a {
+      text-decoration: none;
+      border-block-end: 1px solid transparent;
+      padding-block-end: 1px;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .header-links a:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* Projects section */
+    .projects-section {
+      padding-block-start: clamp(32px, 5vw, 48px);
+    }
+
+    .section-head {
+      margin-block-end: clamp(24px, 4vw, 34px);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .section-head p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--subtle);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+      column-gap: 28px;
+      row-gap: 44px;
+    }
+
+    /* Editorial gallery card with aligned rows via subgrid */
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    @supports (grid-template-rows: subgrid) {
+      .project-card {
+        display: grid;
+        grid-row: span 4;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+      }
+    }
+
+    .card-media {
+      display: block;
+      aspect-ratio: 16 / 10;
+      background: var(--surface);
+      border: 1px solid rgba(24, 24, 27, 0.08);
+      border-radius: var(--radius);
+      overflow: clip;
+      margin-block-end: 14px;
+    }
+
+    .card-media img {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.35s ease;
+    }
+
+    .project-card:hover .card-media img {
+      transform: scale(1.025);
+    }
+
+    .card-head {
+      margin-block-end: 6px;
+    }
+
+    .card-meta {
+      margin: 0 0 4px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--subtle);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .card-title a {
+      text-decoration: none;
+    }
+
+    .card-title a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+
+    .card-desc {
+      margin: 0 0 14px;
+      font-size: 0.89rem;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .card-action {
+      align-self: end;
+      margin-block-start: auto;
+    }
+
+    .card-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #bfdbfe;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      border-block-end: 1px solid var(--line-strong);
+      padding-block-end: 2px;
+      transition: border-color 0.16s ease, opacity 0.16s ease;
     }
-    h1 {
-      margin: 0;
-      font-size: clamp(1.9rem, 4.2vw, 2.75rem);
-      font-weight: 900;
-      line-height: 1.25;
-      letter-spacing: -0.4px;
+
+    .card-link:hover {
+      border-color: var(--ink);
     }
-    .subtitle {
-      margin: 12px 0 22px;
-      color: #e2e8f0;
-      font-size: 1rem;
-      line-height: 1.75;
+
+    .card-link .arrow {
+      display: inline-block;
+      transition: transform 0.16s ease;
     }
-    .hero-actions {
+
+    .card-link:hover .arrow {
+      transform: translateX(-3px);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-block-start: clamp(52px, 8vw, 76px);
+      padding-block-start: 24px;
+      border-block-start: 1px solid var(--line);
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-white {
-      background: #ffffff;
-      color: #0f172a;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
-    }
-    .btn-white:hover { background: #eff6ff; color: var(--primary-dark); }
-    .btn-glass {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-    }
-    .btn-glass:hover { background: rgba(255, 255, 255, 0.22); }
-
-    /* Quick stats */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 24px;
-      max-width: 560px;
-    }
-    .stat {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 10px 14px;
-    }
-    .stat strong { display: block; font-size: 1.25rem; font-weight: 900; color: #fff; line-height: 1.2; }
-    .stat span { font-size: 0.76rem; color: #cbd5e1; }
-
-    /* Projects Section Header & Filter */
-    .section-head {
-      margin: 40px 0 18px;
-      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .section-head h2 {
-      margin: 0;
-      font-size: 1.45rem;
-      font-weight: 900;
-      color: var(--text);
-    }
-    .section-head p {
-      margin: 2px 0 0;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .filter-btn {
-      appearance: none;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
-    .filter-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-      box-shadow: 0 6px 14px rgba(29, 78, 216, 0.25);
+      gap: 12px 24px;
+      font-size: 0.85rem;
+      color: var(--subtle);
     }
 
-    /* Project Cards Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.09);
-      border-color: #cbd5e1;
-    }
-    .card.hidden { display: none; }
-    .thumb-wrap {
-      position: relative;
-      display: block;
-      aspect-ratio: 16 / 10;
-      background: #0f172a;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
-    }
-    .thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      transition: transform 0.3s ease;
-    }
-    .card:hover .thumb-wrap img {
-      transform: scale(1.03);
-    }
-    .status-pill {
-      position: absolute;
-      top: 10px;
-      inset-inline-start: 10px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-      backdrop-filter: blur(8px);
-      border: 1px solid transparent;
-    }
-    .pill-demo { background: rgba(239, 246, 255, 0.94); color: var(--primary); border-color: var(--primary-border); }
-    .pill-live { background: rgba(236, 253, 245, 0.94); color: var(--green); border-color: var(--green-border); }
-    .pill-red { background: rgba(254, 242, 242, 0.95); color: var(--red); border-color: var(--red-border); }
-    .pill-showcase { background: rgba(255, 251, 235, 0.95); color: var(--amber); border-color: var(--amber-border); }
-
-    .card-body {
-      padding: 16px 18px 18px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .card h3 {
+    .site-footer p {
       margin: 0;
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.35;
     }
-    .tags {
+
+    .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 8px;
-      direction: ltr;
-      justify-content: flex-end;
+      gap: 16px;
     }
-    .tag {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
-      padding: 2px 7px;
-      border-radius: 5px;
-    }
-    .card p {
-      margin: 10px 0 16px;
-      font-size: 0.87rem;
-      color: var(--muted);
-      line-height: 1.65;
-      flex: 1;
-    }
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      padding-top: 10px;
-      border-top: 1px solid #f1f5f9;
-    }
-    .link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 8px;
+
+    .footer-links a {
       text-decoration: none;
-      transition: background 0.15s ease;
-    }
-    .link-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-    .link-primary:hover { background: var(--primary-dark); }
-    .link-secondary {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid var(--primary-border);
-    }
-    .link-secondary:hover { background: #dbeafe; }
-    .link-muted {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-      background: #f1f5f9;
-      padding: 5px 11px;
-      border-radius: 8px;
+      transition: color 0.16s ease;
     }
 
-    /* Contact strip */
-    .contact-strip {
-      margin-top: 44px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px 26px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-    .contact-strip h2 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 900; }
-    .contact-strip p { margin: 0; font-size: 0.9rem; color: var(--muted); }
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    footer {
-      margin-top: 32px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--muted);
+    .footer-links a:hover {
+      color: var(--ink);
     }
 
     @media (max-width: 640px) {
-      header.hero { padding: 26px 20px; }
-      .stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-      .stat strong { font-size: 1.05rem; }
-      .grid { grid-template-columns: 1fr; }
+      .project-grid {
+        row-gap: 36px;
+      }
+
+      .header-links {
+        gap: 6px 16px;
+      }
+
+      .header-links li {
+        gap: 0;
+      }
+
+      .header-links li:not(:last-child)::after {
+        content: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .card-media img,
+      .header-links a,
+      .card-link,
+      .card-link .arrow,
+      .footer-links a {
+        transition: none;
+      }
+
+      .project-card:hover .card-media img,
+      .card-link:hover .arrow {
+        transform: none;
+      }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="hero">
-      <div class="hero-content">
-        <span class="badge">توسعه‌دهنده فول‌استک · پورتفولیوی آنلاین</span>
-        <h1>رامیز کریمیان</h1>
-        <p class="subtitle">
-          طراحی و توسعه محصولات وب از صفر تا استقرار — از فروشگاه‌های هدلس، پلتفرم‌های چندزبانه و سیستم‌های اتوماسیون محتوا تا بازی‌های بلادرنگ و مینی‌اپلیکیشن‌های تلگرام.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-white" href="#projects">دیدن ۱۰ پروژه با تصویر ←</a>
-          <a class="btn btn-glass" href="https://github.com/Ramiz-22" target="_blank" rel="noopener">پروفایل GitHub</a>
-        </div>
-        <div class="stats">
-          <div class="stat"><strong>۱۰ پروژه</strong><span>با تصویر و جزئیات</span></div>
-          <div class="stat"><strong>۵ دمو</strong><span>میزبان‌شده همین‌جا</span></div>
-          <div class="stat"><strong>۵+ سایت</strong><span>فعال و آنلاین</span></div>
-        </div>
-      </div>
+    <header class="site-header">
+      <h1>رامیز کریمیان</h1>
+      <p class="intro">
+        طراحی و ساخت وب‌سایت، فروشگاه اینترنتی و رابط کاربری برای کسب‌وکارها و محصولات دیجیتال.
+      </p>
+      <ul class="header-links" aria-label="راه‌های ارتباطی">
+        <li><a href="mailto:ramizkarimian222@gmail.com" dir="ltr">ramizkarimian222@gmail.com</a></li>
+        <li><a href="https://github.com/Ramiz-22" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="tel:+989917735761" dir="ltr">+98 991 773 5761</a></li>
+      </ul>
     </header>
 
-    <section id="projects" aria-labelledby="projects-heading">
+    <main id="projects" class="projects-section" aria-labelledby="projects-heading">
       <div class="section-head">
-        <div>
-          <h2 id="projects-heading">پروژه‌ها و نمونه‌کارها</h2>
-          <p>مجموعه کامل دموهای استاتیک تعاملی و سرویس‌های زنده به همراه پیش‌نمایش تصویری</p>
-        </div>
-        <div class="filters" role="group" aria-label="فیلتر پروژه‌ها">
-          <button class="filter-btn active" type="button" data-filter="all">همه (۱۰)</button>
-          <button class="filter-btn" type="button" data-filter="demo">دموی آنلاین همین‌جا (۵)</button>
-          <button class="filter-btn" type="button" data-filter="live">سایت‌های زنده (۵)</button>
-        </div>
+        <h2 id="projects-heading">نمونه‌کارها</h2>
+        <p>گزیده‌ای از وب‌سایت‌های فعال و دموهای قابل مشاهده</p>
       </div>
 
-      <div class="grid" id="project-grid">
+      <div class="project-grid">
         <!-- Activenet -->
-        <article class="card" data-category="live">
-          <a class="thumb-wrap" href="https://activenetco.ir/" target="_blank" rel="noopener">
-            <img src="./assets/covers/activenet.jpg" alt="پیش‌نمایش فروشگاه هدلس تجهیزات شبکه اکتیونت">
-            <span class="status-pill pill-live">سایت زنده</span>
+        <article class="project-card">
+          <a class="card-media" href="https://activenetco.ir/" target="_blank" rel="noopener">
+            <img src="./assets/covers/activenet.jpg" alt="پیش‌نمایش فروشگاه اینترنتی اکتیونت" fetchpriority="high">
           </a>
-          <div class="card-body">
-            <h3>فروشگاه هدلس اکتیونت (Activenet)</h3>
-            <div class="tags">
-              <span class="tag">Next.js</span>
-              <span class="tag">TypeScript</span>
-              <span class="tag">REST API</span>
-              <span class="tag">Technical SEO</span>
-            </div>
-            <p>جداسازی فرانت‌اند از هسته وردپرس و اتصال به ووکامرس برای نمایش آنی قیمت و موجودی، به همراه اتوماسیون تولید محتوای کاتالوگ، Schema و ریدایرکت‌های ۳۰۱.</p>
-            <div class="card-actions">
-              <a class="link-btn link-primary" href="https://activenetco.ir/" target="_blank" rel="noopener">باز کردن activenetco.ir ←</a>
-            </div>
+          <div class="card-head">
+            <p class="card-meta">فروشگاه اینترنتی · سایت زنده</p>
+            <h3 class="card-title"><a href="https://activenetco.ir/" target="_blank" rel="noopener">فروشگاه اینترنتی اکتیونت</a></h3>
+          </div>
+          <p class="card-desc">طراحی و پیاده‌سازی فروشگاه آنلاین تجهیزات شبکه با تمرکز بر سرعت بالا، نمایش به‌روز قیمت و موجودی و تجربه خرید ساده.</p>
+          <div class="card-action">
+            <a class="card-link" href="https://activenetco.ir/" target="_blank" rel="noopener">مشاهده سایت <span class="arrow" aria-hidden="true">←</span></a>
           </div>
         </article>
 
         <!-- Bizeeno -->
-        <article class="card" data-category="live">
-          <a class="thumb-wrap" href="https://bizeeno.ir/fa" target="_blank" rel="noopener">
-            <img src="./assets/covers/bizeeno.jpg" alt="پیش‌نمایش پرتال شرکتی دوزبانه بیزینو">
-            <span class="status-pill pill-live">سایت زنده</span>
+        <article class="project-card">
+          <a class="card-media" href="https://bizeeno.ir/fa" target="_blank" rel="noopener">
+            <img src="./assets/covers/bizeeno.jpg" alt="پیش‌نمایش وب‌سایت شرکتی بیزینو">
           </a>
-          <div class="card-body">
-            <h3>پرتال شرکتی دوزبانه بیزینو</h3>
-            <div class="tags">
-              <span class="tag">Payload CMS 3</span>
-              <span class="tag">PostgreSQL</span>
-              <span class="tag">Docker Compose</span>
-            </div>
-            <p>طراحی معماری داده و پنل مدیریت دوزبانه (فارسی/انگلیسی) با فرم‌های اختصاصی برای هر بخش سایت شامل پروژه‌ها، سرویس‌ها و مقالات روی بستر کانتینری داکر.</p>
-            <div class="card-actions">
-              <a class="link-btn link-primary" href="https://bizeeno.ir/fa" target="_blank" rel="noopener">باز کردن bizeeno.ir ←</a>
-            </div>
+          <div class="card-head">
+            <p class="card-meta">وب‌سایت شرکتی · سایت زنده</p>
+            <h3 class="card-title"><a href="https://bizeeno.ir/fa" target="_blank" rel="noopener">وب‌سایت شرکتی بیزینو</a></h3>
+          </div>
+          <p class="card-desc">طراحی و ساخت سایت دوزبانه (فارسی و انگلیسی) برای معرفی خدمات، پروژه‌ها و مقالات به همراه پنل مدیریت محتوا.</p>
+          <div class="card-action">
+            <a class="card-link" href="https://bizeeno.ir/fa" target="_blank" rel="noopener">مشاهده سایت <span class="arrow" aria-hidden="true">←</span></a>
           </div>
         </article>
 
-        <!-- FactFilm — Custom Red & Cinematic Theme -->
-        <article class="card" data-category="demo">
-          <a class="thumb-wrap" href="./factfilm-red/">
-            <img src="./assets/covers/factfilm-red.jpg" alt="پیش‌نمایش طراحی قرمز و سینمایی مجله فکت‌فیلم با پرده مخمل قرمز">
-            <span class="status-pill pill-red">تم قرمز و سینمایی</span>
+        <!-- FactFilm (Live) -->
+        <article class="project-card">
+          <a class="card-media" href="https://factfilm.ir/" target="_blank" rel="noopener">
+            <img src="./assets/covers/factfilm-live.jpg" alt="پیش‌نمایش مجله آنلاین فکت‌فیلم">
           </a>
-          <div class="card-body">
-            <h3>فکت‌فیلم — نسخه قرمز و سینمایی</h3>
-            <div class="tags">
-              <span class="tag">Next.js 16</span>
-              <span class="tag">Payload CMS 3</span>
-              <span class="tag">Tailwind CSS 4</span>
-            </div>
-            <p>صفحه اصلی واقعی مجله سینمایی فکت‌فیلم با هویت بصری پرده مخمل قرمز، نوار پرفراژ فیلم، بخش‌های دو سطحی (تالار و کاغذ کرم) و تصاویر واقعی فیلم‌ها.</p>
-            <div class="card-actions">
-              <a class="link-btn link-primary" href="./factfilm-red/">مشاهده نسخه قرمز ←</a>
-              <a class="link-btn link-secondary" href="https://factfilm.ir/" target="_blank" rel="noopener">نسخه فعلی</a>
-            </div>
+          <div class="card-head">
+            <p class="card-meta">مجله آنلاین · سایت زنده</p>
+            <h3 class="card-title"><a href="https://factfilm.ir/" target="_blank" rel="noopener">فکت‌فیلم</a></h3>
+          </div>
+          <p class="card-desc">مجله فارسی سینما با انتشار منظم اخبار و مطالب روز فیلم و سریال و اتصال خودکار به کانال تلگرام.</p>
+          <div class="card-action">
+            <a class="card-link" href="https://factfilm.ir/" target="_blank" rel="noopener">مشاهده سایت <span class="arrow" aria-hidden="true">←</span></a>
           </div>
         </article>
 
-        <!-- FactFilm — Current Live Version -->
-        <article class="card" data-category="live">
-          <a class="thumb-wrap" href="https://factfilm.ir/" target="_blank" rel="noopener">
-            <img src="./assets/covers/factfilm-live.jpg" alt="پیش‌نمایش مجله سینمایی فعال فکت‌فیلم روی دامنه factfilm.ir">
-            <span class="status-pill pill-live">سایت زنده</span>
+        <!-- FactFilm v2 (Red cinematic demo) -->
+        <article class="project-card">
+          <a class="card-media" href="./factfilm-red/">
+            <img src="./assets/covers/factfilm-red.jpg" alt="پیش‌نمایش فکت‌فیلم نسخه ۲" loading="lazy">
           </a>
-          <div class="card-body">
-            <h3>فکت‌فیلم — نسخه فعلی (Production)</h3>
-            <div class="tags">
-              <span class="tag">Payload CMS 3</span>
-              <span class="tag">PostgreSQL</span>
-              <span class="tag">Gemini API</span>
-              <span class="tag">Docker</span>
-            </div>
-            <p>نسخه اصلی و فعال مجله فارسی سینمای جهان به همراه پایپ‌لاین اتوماسیون ۲۴ ساعته که اخبار جدید را جمع‌آوری، ترجمه و به‌صورت مستقل در سایت و تلگرام منتشر می‌کند.</p>
-            <div class="card-actions">
-              <a class="link-btn link-primary" href="https://factfilm.ir/" target="_blank" rel="noopener">باز کردن factfilm.ir ←</a>
-            </div>
+          <div class="card-head">
+            <p class="card-meta">مجله آنلاین · دمو</p>
+            <h3 class="card-title"><a href="./factfilm-red/">فکت‌فیلم — نسخه ۲</a></h3>
+          </div>
+          <p class="card-desc">طراحی جدید صفحه اصلی فکت‌فیلم با فضای سینمایی، تم قرمز تیره و چیدمان مجله‌ای برای نمایش فیلم‌ها و یادداشت‌ها.</p>
+          <div class="card-action">
+            <a class="card-link" href="./factfilm-red/">مشاهده دمو <span class="arrow" aria-hidden="true">←</span></a>
           </div>
         </article>
 
-        <!-- Param Mental Health Platform -->
-        <article class="card" data-category="demo">
-          <a class="thumb-wrap" href="./param/">
-            <img src="./assets/covers/param.jpg" alt="پیش‌نمایش پلتفرم تخصصی سلامت روان و روان‌درمانی آنلاین پارام">
-            <span class="status-pill pill-demo">دموی آنلاین</span>
+        <!-- Param -->
+        <article class="project-card">
+          <a class="card-media" href="./param/">
+            <img src="./assets/covers/param.jpg" alt="پیش‌نمایش پلتفرم سلامت روان پارام" loading="lazy">
           </a>
-          <div class="card-body">
-            <h3>پارام — پلتفرم سلامت روان (Param)</h3>
-            <div class="tags">
-              <span class="tag">Next.js 16</span>
-              <span class="tag">Tailwind CSS 4</span>
-              <span class="tag">UI/UX</span>
-              <span class="tag">RTL</span>
-            </div>
-            <p>طراحی و پیاده‌سازی وب‌سایت پلتفرم تخصصی سلامت روان و روان‌درمانی آنلاین با هویت بصری آرامش‌بخش (عاجی، پسته‌ای و سبز گیاهی)، تایپوگرافی دقیق و ساختار کاملاً فارسی.</p>
-            <div class="card-actions">
-              <a class="link-btn link-primary" href="./param/">مشاهده دمو ←</a>
-            </div>
+          <div class="card-head">
+            <p class="card-meta">پلتفرم سلامت روان · دمو</p>
+            <h3 class="card-title"><a href="./param/">پارام</a></h3>
+          </div>
+          <p class="card-desc">طراحی رابط کاربری آرام و مینیمال برای یک مجموعه روان‌درمانی آنلاین با رنگ‌بندی گرم و خوانایی مناسب روی موبایل.</p>
+          <div class="card-action">
+            <a class="card-link" href="./param/">مشاهده دمو <span class="arrow" aria-hidden="true">←</span></a>
           </div>
         </article>
 
-        <!-- Ipek Curtain Store -->
-        <article class="card" data-category="demo">
-          <a class="thumb-wrap" href="./ipek/">
-            <img src="./assets/covers/ipek.jpg" alt="پیش‌نمایش فروشگاه پرده ایپک با دکوراسیون مدرن و پرده‌های حریر و مخمل">
-            <span class="status-pill pill-demo">دموی کامل استاتیک</span>
+        <!-- Ipek -->
+        <article class="project-card">
+          <a class="card-media" href="./ipek/">
+            <img src="./assets/covers/ipek.jpg" alt="پیش‌نمایش فروشگاه پرده ایپک" loading="lazy">
           </a>
-          <div class="card-body">
-            <h3>فروشگاه پرده ایپک (Ipek)</h3>
-            <div class="tags">
-              <span class="tag">HTML5</span>
-              <span class="tag">CSS3</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">Local SEO</span>
-            </div>
-            <p>وب‌سایت معرفی و کاتالوگ ۱۴ صفحه‌ای فروشگاه پرده ایپک شامل صفحات محصولات، راهنماهای وبلاگ، سئوی محلی و تصاویر اختصاصی هاردکدشده روی فرانت‌اند.</p>
-            <div class="card-actions">
-              <a class="link-btn link-primary" href="./ipek/">مشاهده دمو ←</a>
-            </div>
+          <div class="card-head">
+            <p class="card-meta">کاتالوگ و فروشگاه · دمو</p>
+            <h3 class="card-title"><a href="./ipek/">فروشگاه پرده ایپک</a></h3>
+          </div>
+          <p class="card-desc">وب‌سایت معرفی محصولات و نمونه‌کارهای فروشگاه پرده ایپک شامل صفحه محصولات، گالری و مطالب راهنمای خرید.</p>
+          <div class="card-action">
+            <a class="card-link" href="./ipek/">مشاهده دمو <span class="arrow" aria-hidden="true">←</span></a>
           </div>
         </article>
 
         <!-- SoulArt -->
-        <article class="card" data-category="demo">
-          <a class="thumb-wrap" href="./soulart/">
-            <img src="./assets/covers/soulart.jpg" alt="پیش‌نمایش پلتفرم فروشگاهی فول‌استک آثار هنری SoulArt">
-            <span class="status-pill pill-demo">دموی آنلاین</span>
+        <article class="project-card">
+          <a class="card-media" href="./soulart/">
+            <img src="./assets/covers/soulart.jpg" alt="پیش‌نمایش فروشگاه آثار هنری SoulArt" loading="lazy">
           </a>
-          <div class="card-body">
-            <h3>پلتفرم فروشگاهی فول‌استک SoulArt</h3>
-            <div class="tags">
-              <span class="tag">Next.js 16</span>
-              <span class="tag">TypeScript</span>
-              <span class="tag">Drizzle ORM</span>
-              <span class="tag">SQLite</span>
-              <span class="tag">Zibal</span>
-            </div>
-            <p>فروشگاه اینترنتی فارسی (RTL) محصولات دکوراتیو دست‌ساز با فیلتر و جستجو، انتخاب رنگ و سایز، محاسبه ارسال برای ۳۱ استان، درگاه پرداخت زیبال و پنل ادمین کامل.</p>
-            <div class="card-actions">
-              <a class="link-btn link-primary" href="./soulart/">مشاهده دمو ←</a>
-            </div>
+          <div class="card-head">
+            <p class="card-meta">فروشگاه اینترنتی · دمو</p>
+            <h3 class="card-title"><a href="./soulart/">فروشگاه آثار هنری SoulArt</a></h3>
+          </div>
+          <p class="card-desc">فروشگاه آنلاین محصولات دکوراتیو دست‌ساز با امکان جستجو، انتخاب رنگ و سایز، سبد خرید و محاسبه هزینه ارسال.</p>
+          <div class="card-action">
+            <a class="card-link" href="./soulart/">مشاهده دمو <span class="arrow" aria-hidden="true">←</span></a>
           </div>
         </article>
 
-        <!-- Rano Landing -->
-        <article class="card" data-category="demo">
-          <a class="thumb-wrap" href="./rano/">
-            <img src="./assets/covers/rano.jpg" alt="پیش‌نمایش لندینگ‌پیج اپلیکیشن مدیریت هزینه‌های خودرو رانو">
-            <span class="status-pill pill-demo">دموی آنلاین</span>
+        <!-- Rano -->
+        <article class="project-card">
+          <a class="card-media" href="./rano/">
+            <img src="./assets/covers/rano.jpg" alt="پیش‌نمایش لندینگ اپلیکیشن رانو" loading="lazy">
           </a>
-          <div class="card-body">
-            <h3>لندینگ و رابط کاربری رانو (Rano)</h3>
-            <div class="tags">
-              <span class="tag">HTML5</span>
-              <span class="tag">Tailwind CSS</span>
-              <span class="tag">Alpine.js</span>
-              <span class="tag">UI/UX</span>
-            </div>
-            <p>صفحه معرفی اپلیکیشن مدیریت هزینه‌های خودرو با تمرکز بر کاربری راحت با یک دست در موبایل، اجرای بسیار سبک با Alpine.js و تنظیم خودکار تم تیره و روشن.</p>
-            <div class="card-actions">
-              <a class="link-btn link-primary" href="./rano/">مشاهده دمو ←</a>
-            </div>
+          <div class="card-head">
+            <p class="card-meta">صفحه معرفی محصول · دمو</p>
+            <h3 class="card-title"><a href="./rano/">لندینگ رانو</a></h3>
+          </div>
+          <p class="card-desc">صفحه معرفی اپلیکیشن مدیریت هزینه‌های خودرو، طراحی‌شده برای استفاده راحت با موبایل و پشتیبانی از حالت روشن و تیره.</p>
+          <div class="card-action">
+            <a class="card-link" href="./rano/">مشاهده دمو <span class="arrow" aria-hidden="true">←</span></a>
           </div>
         </article>
 
         <!-- FoxyNet -->
-        <article class="card" data-category="live">
-          <a class="thumb-wrap" href="https://foxynet.net" target="_blank" rel="noopener">
-            <img src="./assets/covers/foxynet.jpg" alt="پیش‌نمایش وب‌سایت شرکتی و بلاگ ۵ زبانه FoxyNet">
-            <span class="status-pill pill-live">سایت زنده</span>
+        <article class="project-card">
+          <a class="card-media" href="https://foxynet.net" target="_blank" rel="noopener">
+            <img src="./assets/covers/foxynet.jpg" alt="پیش‌نمایش وب‌سایت چندزبانه FoxyNet" loading="lazy">
           </a>
-          <div class="card-body">
-            <h3>وب‌سایت ۵ زبانه FoxyNet</h3>
-            <div class="tags">
-              <span class="tag">Laravel 12</span>
-              <span class="tag">Filament 5</span>
-              <span class="tag">Livewire</span>
-              <span class="tag">Redis</span>
-              <span class="tag">Docker</span>
-            </div>
-            <p>وب‌سایت شرکتی و بلاگ چندزبانه (فارسی، انگلیسی، عربی، روسی و چینی) با پنل ادمین Filament 5، کشینگ Redis، صف‌های Horizon و استقرار چندکانتینری Nginx.</p>
-            <div class="card-actions">
-              <a class="link-btn link-primary" href="https://foxynet.net" target="_blank" rel="noopener">باز کردن foxynet.net ←</a>
-            </div>
+          <div class="card-head">
+            <p class="card-meta">وب‌سایت چندزبانه · سایت زنده</p>
+            <h3 class="card-title"><a href="https://foxynet.net" target="_blank" rel="noopener">وب‌سایت FoxyNet</a></h3>
+          </div>
+          <p class="card-desc">طراحی و اجرای وب‌سایت و بلاگ ۵ زبانه با پنل مدیریت یکپارچه برای انتشار محتوا در زبان‌های مختلف.</p>
+          <div class="card-action">
+            <a class="card-link" href="https://foxynet.net" target="_blank" rel="noopener">مشاهده سایت <span class="arrow" aria-hidden="true">←</span></a>
           </div>
         </article>
 
         <!-- Red Flag Game -->
-        <article class="card" data-category="live">
-          <a class="thumb-wrap" href="https://red-flag-game.onrender.com" target="_blank" rel="noopener">
-            <img src="./assets/covers/redflag.jpg" alt="پیش‌نمایش بازی آنلاین چندنفره کارتی رد فلگ روی موبایل و تبلت">
-            <span class="status-pill pill-live">سرویس زنده</span>
+        <article class="project-card">
+          <a class="card-media" href="https://red-flag-game.onrender.com" target="_blank" rel="noopener">
+            <img src="./assets/covers/redflag.jpg" alt="پیش‌نمایش بازی آنلاین رد فلگ" loading="lazy">
           </a>
-          <div class="card-body">
-            <h3>بازی آنلاین چندنفره رد فلگ</h3>
-            <div class="tags">
-              <span class="tag">React</span>
-              <span class="tag">Capacitor</span>
-              <span class="tag">Node.js</span>
-              <span class="tag">Socket.IO</span>
-              <span class="tag">Vitest</span>
-            </div>
-            <p>طراحی UI/UX تعاملی و ریسپانسیو برای مرورگر و اندروید با Capacitor، همراه با سرور بلادرنگ Socket.IO برای مدیریت اتاق‌ها، تقسیم کارت‌ها و شمارش لحظه‌ای آرا.</p>
-            <div class="card-actions">
-              <a class="link-btn link-primary" href="https://red-flag-game.onrender.com" target="_blank" rel="noopener">شروع بازی ←</a>
-            </div>
+          <div class="card-head">
+            <p class="card-meta">بازی تحت وب · سرویس زنده</p>
+            <h3 class="card-title"><a href="https://red-flag-game.onrender.com" target="_blank" rel="noopener">بازی آنلاین رد فلگ</a></h3>
+          </div>
+          <p class="card-desc">طراحی و پیاده‌سازی یک بازی کارتی دورهمی آنلاین برای مرورگر و موبایل با امکان ساخت اتاق و رأی‌گیری هم‌زمان.</p>
+          <div class="card-action">
+            <a class="card-link" href="https://red-flag-game.onrender.com" target="_blank" rel="noopener">شروع بازی <span class="arrow" aria-hidden="true">←</span></a>
           </div>
         </article>
       </div>
-    </section>
+    </main>
 
-    <section class="contact-strip" aria-label="راه‌های ارتباطی">
-      <div>
-        <h2>آماده همکاری در پروژه‌های وب و فول‌استک</h2>
-        <p>برای بررسی جزئیات فنی پروژه‌ها یا سفارش طراحی و توسعه، می‌توانید مستقیم پیام بدهید.</p>
+    <footer class="site-footer">
+      <p>رامیز کریمیان</p>
+      <div class="footer-links">
+        <a href="mailto:ramizkarimian222@gmail.com">ایمیل</a>
+        <a href="https://github.com/Ramiz-22" target="_blank" rel="noopener">GitHub</a>
+        <a href="tel:+989917735761" dir="ltr">+98 991 773 5761</a>
       </div>
-      <div class="contact-links">
-        <a class="link-btn link-primary" href="mailto:ramizkarimian222@gmail.com">ارسال ایمیل</a>
-        <a class="link-btn link-secondary" href="https://github.com/Ramiz-22" target="_blank" rel="noopener">GitHub / Ramiz-22</a>
-        <a class="link-btn link-secondary" href="tel:+989917735761" dir="ltr">+98 991 773 5761</a>
-      </div>
-    </section>
-
-    <footer>
-      ساخته‌شده توسط <strong>رامیز کریمیان</strong> · میزبانی‌شده روی GitHub Pages
     </footer>
   </div>
-
-  <script>
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('#project-grid .card');
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-        filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
-        cards.forEach((card) => {
-          const match = filter === 'all' || card.dataset.category === filter;
-          card.classList.toggle('hidden', !match);
-        });
-      });
-    });
-  </script>
 </body>
 </html>
