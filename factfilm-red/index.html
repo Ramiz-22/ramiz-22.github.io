@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>فکت‌فیلم — نسخه قرمز و سینمایی | نمایشگاه طراحی</title>
+  <link rel="icon" href="./favicon.ico">
+  <style>
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('./fonts/Vazirmatn-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('./fonts/Vazirmatn-ExtraBold.woff2') format('woff2');
+      font-weight: 700 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --paper: #f7f2e7;
+      --card: #ffffff;
+      --black: #0b0809;
+      --night: #141010;
+      --night-2: #1e1616;
+      --cream: #f5ede0;
+      --cream-2: #cfc5b8;
+      --ink: #1a1210;
+      --ink-2: #443a33;
+      --red: #c1121f;
+      --red-bright: #e24a55;
+      --red-deep: #8e0e18;
+      --gold: #e0b84c;
+      --rule: #cfc2a9;
+      --radius-card: 14px;
+      --radius-ui: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--night);
+      color: var(--cream);
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .ff-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 8, 9, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--red);
+    }
+    .ff-nav {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .ff-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--cream);
+    }
+    .ff-clapper {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: var(--red);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 14px rgba(193, 18, 31, 0.45);
+      flex-shrink: 0;
+    }
+    .ff-brand strong { font-size: 1.15rem; font-weight: 900; display: block; line-height: 1.1; }
+    .ff-brand span { font-size: 0.72rem; color: var(--cream-2); display: block; }
+    .ff-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+      border: 1px solid var(--red-bright);
+    }
+    .btn-red:hover { background: var(--red-deep); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--cream);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.16); }
+
+    /* Velvet curtain hero */
+    .curtain-hero {
+      position: relative;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #56050b 0px,
+          #8e0e18 18px,
+          #3b0307 34px,
+          #a3111c 52px,
+          #56050b 68px
+        );
+      padding: 36px 18px 46px;
+      border-bottom: 4px solid var(--black);
+      overflow: hidden;
+    }
+    .curtain-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(193, 18, 31, 0.12), rgba(11, 8, 9, 0.72) 85%);
+      pointer-events: none;
+    }
+    .curtain-scallop {
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      height: 16px;
+      background-image: radial-gradient(circle at 16px 0, var(--black) 15px, transparent 16px);
+      background-size: 32px 16px;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .wrap {
+      position: relative;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: 24px;
+      align-items: center;
+    }
+    .kicker {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 5px;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.7rem, 3.6vw, 2.7rem);
+      font-weight: 900;
+      line-height: 1.25;
+      color: #fff;
+    }
+    .lead {
+      margin: 0 0 18px;
+      color: #f3e8d9;
+      font-size: 0.98rem;
+      max-width: 600px;
+    }
+    .stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      direction: ltr;
+      justify-content: flex-end;
+      margin-bottom: 18px;
+    }
+    .chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: rgba(11, 8, 9, 0.72);
+      border: 1px solid rgba(245, 237, 224, 0.25);
+      color: var(--gold);
+    }
+    .hero-shot {
+      background: var(--black);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+    }
+    .hero-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Film-strip perforation rule */
+    .perforation {
+      height: 18px;
+      background-color: var(--black);
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 10px,
+        var(--paper) 10px,
+        var(--paper) 22px,
+        transparent 22px,
+        transparent 34px
+      );
+      background-size: 34px 10px;
+      background-repeat: repeat-x;
+      background-position: center;
+    }
+
+    /* Editorial cream paper band */
+    .paper-band {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 42px 18px 52px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--rule);
+      padding-bottom: 10px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .section-head small {
+      color: var(--red);
+      font-weight: 800;
+      font-size: 0.8rem;
+    }
+
+    /* Interactive showcase tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1.5px solid var(--rule);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--red); color: var(--red); }
+    .tab-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(193, 18, 31, 0.28);
+    }
+    .panel {
+      display: none;
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(26, 18, 16, 0.1);
+    }
+    .panel.active { display: block; }
+    .panel-bar {
+      background: var(--black);
+      color: var(--cream-2);
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .dots i:nth-child(1) { background: #ef4444; }
+    .dots i:nth-child(2) { background: #eab308; }
+    .dots i:nth-child(3) { background: #22c55e; }
+    .panel img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .panel.mobile-panel {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .panel-caption {
+      padding: 14px 18px;
+      background: #fbf8f1;
+      border-top: 1px solid var(--rule);
+      font-size: 0.9rem;
+      color: var(--ink-2);
+    }
+
+    /* Feature cards */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .feat {
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-right: 4px solid var(--red);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .feat h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 800; color: var(--ink); }
+    .feat p { margin: 0; font-size: 0.88rem; color: var(--ink-2); line-height: 1.65; }
+
+    /* Dark gallery band */
+    .dark-band {
+      background: var(--night);
+      padding: 40px 18px 46px;
+    }
+    .dark-band .section-head { border-bottom-color: rgba(245, 237, 224, 0.16); }
+    .dark-band .section-head h2 { color: var(--cream); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .shot-card {
+      background: var(--night-2);
+      border: 1px solid rgba(245, 237, 224, 0.14);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+    .shot-card img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: top;
+    }
+    .shot-card .cap {
+      padding: 12px 15px;
+      font-size: 0.86rem;
+      color: var(--cream-2);
+    }
+    .shot-card .cap strong { color: var(--cream); display: block; margin-bottom: 2px; }
+
+    /* Ticket callout */
+    .ticket {
+      max-width: 1140px;
+      margin: 28px auto 0;
+      background: var(--red);
+      color: #fff;
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border: 2px dashed rgba(255, 255, 255, 0.4);
+    }
+    .ticket h3 { margin: 0 0 4px; font-size: 1.12rem; font-weight: 900; }
+    .ticket p { margin: 0; font-size: 0.9rem; opacity: 0.94; }
+
+    footer {
+      background: var(--black);
+      color: var(--cream-2);
+      text-align: center;
+      padding: 22px 16px;
+      font-size: 0.82rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .stack-row { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="ff-header">
+    <nav class="ff-nav">
+      <a class="ff-brand" href="../">
+        <span class="ff-clapper" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M2 7l2-4h16l2 4"/><path d="M7 3l2 4M13 3l2 4"/></svg>
+        </span>
+        <div>
+          <strong>فکت‌فیلم — نسخه قرمز سینمایی</strong>
+          <span>آرشیو طراحی اختصاصی مجله سینمای جهان</span>
+        </div>
+      </a>
+      <div class="ff-actions">
+        <a class="btn btn-red" href="https://factfilm.ir/" target="_blank" rel="noopener">مشاهده نسخه فعلی (factfilm.ir)</a>
+        <a class="btn btn-ghost" href="../#projects">بازگشت به پورتفولیو</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="curtain-hero">
+    <div class="curtain-scallop" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">طراحی اختصاصی · Red Cinema Theme</span>
+        <h1>هویت بصری پرده و تئاتر سینمایی برای فکت‌فیلم</h1>
+        <p class="lead">
+          این نسخه پیش‌نمایش استاتیک از طراحی قرمز و سینمایی <strong>فکت‌فیلم</strong> است که با الهام از سالن سینما، پرده مخمل قرمز، نوار فیلم پرفراژدار و ترکیب دو سطح تیره (تالار) و کاغذ کرم (خوانش) پیاده‌سازی شده است.
+        </p>
+        <div class="stack-row">
+          <span class="chip">Next.js 16</span>
+          <span class="chip">Payload CMS 3</span>
+          <span class="chip">PostgreSQL</span>
+          <span class="chip">Tailwind CSS 4</span>
+          <span class="chip">Self-hosted Vazirmatn</span>
+        </div>
+        <div class="ff-actions">
+          <a class="btn btn-red" href="#showcase">بررسی صفحات طراحی‌شده</a>
+          <a class="btn btn-ghost" href="https://factfilm.ir/" target="_blank" rel="noopener">مقایسه با سایت زنده</a>
+        </div>
+      </div>
+      <div class="hero-shot">
+        <img src="./images/cover-home.jpg" alt="نمای اصلی طراحی قرمز و سینمایی مجله فکت‌فیلم با پرده مخمل و اسلایدر تیتر یک">
+      </div>
+    </div>
+  </section>
+
+  <div class="perforation" aria-hidden="true"></div>
+
+  <main class="paper-band" id="showcase">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>نمایش تعاملی نماهای اصلی طراحی</h2>
+        <small>خروجی واقعی از نسخه طراحی‌شده (بدون نیاز به سرور)</small>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="نماهای طراحی فکت‌فیلم">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="home">صفحه اصلی (دسکتاپ)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="article">صفحه مقاله (Oppenheimer)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="related">بخش مطالب مرتبط و فوتر</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="mobile">نسخه موبایل (ریسپانسیو)</button>
+      </div>
+
+      <div class="panel active" id="panel-home" role="tabpanel">
+        <div class="panel-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span dir="ltr">factfilm-red / home (desktop)</span>
+        </div>
+        <img src="./images/home-hero-band.jpg" alt="نمای کامل بخش بالایی صفحه اصلی فکت‌فیلم با تم قرمز سینمایی و سالن‌های ۶ گانه">
+        <div class="panel-caption">
+          مست‌هد پرده مخمل قرمز، اسلایدر تیتر یک با شماره‌گذاری، تب‌بندی چهارگانه اخبار/نقد/راهنما/پشت‌صحنه و ورود به سالن‌های تخصصی فکت‌فیلم.
+        </div>
+      </div>
+
+      <div class="panel" id="panel-article" role="tabpanel">
+        <div class="panel-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span dir="ltr">factfilm-red / article / oppenheimer</span>
+        </div>
+        <img src="./images/article-oppenheimer.jpg" alt="هدر سینمایی صفحه مقاله اوپنهایمر در نسخه قرمز فکت‌فیلم">
+        <div class="panel-caption">
+          هدر سینمایی تمام‌عرض با افکت محو شدن به سمت نوار پرفراژ، تایپوگرافی بهینه‌شده فارسی با عرض ستون خوانش (measure) ۶۵ تا ۷۰ کاراکتر.
+        </div>
+      </div>
+
+      <div class="panel" id="panel-related" role="tabpanel">
+        <div class="panel-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span dir="ltr">factfilm-red / related &amp; footer</span>
+        </div>
+        <img src="./images/article-related.jpg" alt="بخش مطالب مرتبط، کارت مقاله بعدی و فوتر تیره سینمایی فکت‌فیلم">
+        <div class="panel-caption">
+          بخش «بعد از این بخوان»، کارت بزرگ معرفی مقاله بعدی (Whiplash) و فوتر گرم تیره با دکمه عضویت در خبرنامه بلیت‌شکل.
+        </div>
+      </div>
+
+      <div class="panel mobile-panel" id="panel-mobile" role="tabpanel">
+        <div class="panel-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span dir="ltr">factfilm-red / mobile</span>
+        </div>
+        <img src="./images/mobile-home.jpg" alt="نمای موبایل صفحه اصلی فکت‌فیلم با تم قرمز سینمایی">
+        <div class="panel-caption">
+          چیدمان ریسپانسیو موبایل با ناوبری پایین صفحه، اسکرول روان سالن‌ها و نمایش خوانای کارت‌های خبری و نقد.
+        </div>
+      </div>
+
+      <div class="features">
+        <div class="feat">
+          <h3>سیستم دو سطحی (تالار و کاغذ)</h3>
+          <p>جایگزینی هوشمندانه بین پس‌زمینه تیره برای نمایش پوستر و تصاویر و پس‌زمینه کاغذ کرم (`#f7f2e7`) برای مطالعه طولانی مقالات.</p>
+        </div>
+        <div class="feat">
+          <h3>فونت خودمیزبان (Self-Hosted)</h3>
+          <p>بارگذاری محلی فونت Vazirmatn بدون هیچ وابستگی به CDN خارجی، تا سرعت و خوانایی در اینترنت ایران همیشه عالی بماند.</p>
+        </div>
+        <div class="feat">
+          <h3>اتوماسیون محتوای ۲۴ ساعته</h3>
+          <p>مبتنی بر Payload CMS 3، PostgreSQL و پایپ‌لاین هوش مصنوعی برای کشف اخبار، نگارش و انتشار منظم مقالات سینمایی.</p>
+        </div>
+        <div class="feat">
+          <h3>جزئیات گرافیکی سینمایی</h3>
+          <p>پرده مخمل قرمز، پرفراژ نوار فیلم بین بخش‌ها و کارت عضویت به شکل بلیت سینما — همگی پیاده‌سازی‌شده با CSS خالص.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="perforation" aria-hidden="true"></div>
+
+  <section class="dark-band">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>نگاهی سریع به بخش‌های کلیدی</h2>
+        <small>تصاویر بدون نیاز به بک‌اند در ریپوی نمایشگاه ذخیره شده‌اند</small>
+      </div>
+      <div class="gallery-grid">
+        <figure class="shot-card" style="margin:0">
+          <img src="./images/cover-home.jpg" alt="اسلایدر صفحه اصلی نسخه قرمز فکت‌فیلم">
+          <figcaption class="cap">
+            <strong>اسلایدر تیتر یک و سالن‌ها</strong>
+            ترکیب دراماتیک پرده قرمز با کارت‌های خبری Gladiator II، Severance و Joker 2.
+          </figcaption>
+        </figure>
+        <figure class="shot-card" style="margin:0">
+          <img src="./images/article-oppenheimer.jpg" alt="طراحی صفحه مقاله Oppenheimer">
+          <figcaption class="cap">
+            <strong>تجربه خوانش مقاله</strong>
+            هدر سینمایی با نوار اطلاعات، نشان دسته‌بندی قرمز و تیتر بزرگ خوانا.
+          </figcaption>
+        </figure>
+        <figure class="shot-card" style="margin:0">
+          <img src="./images/article-related.jpg" alt="کارت‌های پیشنهاد بعدی و فوتر">
+          <figcaption class="cap">
+            <strong>مسیر مطالعه پیوسته</strong>
+            بخش پیشنهاد مطالب بعدی با پوسترهای چهارستونه و بنر تمام‌عرض مقاله بعدی.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="ticket">
+        <div>
+          <h3>می‌خواهید نسخه آنلاین و در حال کار فکت‌فیلم را ببینید؟</h3>
+          <p>این صفحه نمایشگاه طراحی قرمز و سینمایی است؛ نسخه اصلی و فعال مجله روی دامنه رسمی در دسترس است.</p>
+        </div>
+        <a class="btn btn-ghost" style="background:#0b0809;border-color:#fff;" href="https://factfilm.ir/" target="_blank" rel="noopener">ورود به factfilm.ir ←</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    طراحی و توسعه توسط <strong>رامیز کریمیان</strong> ·
+    <a href="../#projects">بازگشت به صفحه اصلی پورتفولیو</a> ·
+    <a href="https://factfilm.ir/" target="_blank" rel="noopener">factfilm.ir</a>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.tab;
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((p) => p.classList.toggle('active', p.id === 'panel-' + id));
+      });
+    });
+  </script>
+</body>
+</html>
