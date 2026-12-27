@@ -3,11 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>فرم کامل انتخاب امکانات و چک‌لیست طراحی سایت</title>
-  <meta name="description" content="چک‌لیست ساده و کامل برای انتخاب امکانات، صفحات، ظاهر، محتوا و جزئیات طراحی سایت اختصاصی — با ذخیره خودکار.">
-  <meta name="theme-color" content="#f2efe9">
+  <title>فرم انتخاب امکانات سایت</title>
+  <meta name="description" content="چند سؤال ساده به‌صورت کارت‌به‌کارت برای مشخص کردن امکانات سایت — با ذخیره خودکار.">
+  <meta name="theme-color" content="#f3f0ea">
 
-  <!-- فونت فارسی وزیرمتن (سریع و خوانا) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,254 +14,132 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+  <a class="skip-link" href="#stage">رفتن به سؤال</a>
 
-  <!-- نوار بالای فشرده و ثابت -->
-  <header class="top-bar" id="top-bar">
-    <div class="top-bar-inner">
-      <div class="brand-slot">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 11l3 3L22 4"></path>
-            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-          </svg>
+  <!-- نوار بالای بسیار ساده -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-start">
+        <span class="brand-dot-mark" aria-hidden="true"></span>
+        <span class="topbar-title">فرم انتخاب امکانات سایت</span>
+        <span class="save-chip" id="save-chip" role="status" aria-live="polite">
+          <span class="save-dot" aria-hidden="true"></span>
+          <span id="save-text">ذخیره خودکار</span>
         </span>
-        <div class="brand-text">
-          <h1 class="site-title">فرم انتخاب امکانات سایت</h1>
-          <span class="save-status" id="save-status" role="status" aria-live="polite">
-            <span class="save-dot" aria-hidden="true"></span>
-            <span id="save-status-text">ذخیره خودکار فعال است</span>
-          </span>
-        </div>
       </div>
-
-      <div class="toolbar">
-        <div class="view-switch" role="group" aria-label="حالت نمایش فرم">
-          <button type="button" class="view-btn" id="btn-mode-wizard" aria-pressed="true">مرحله‌ای</button>
-          <button type="button" class="view-btn" id="btn-mode-all" aria-pressed="false">همه بخش‌ها</button>
-        </div>
-
-        <button type="button" class="btn-ghost btn-compact" id="btn-tools-menu" popovertarget="tools-popover" aria-label="گزینه‌های پیش‌نویس و راهنما">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="5" r="1.5"></circle>
-            <circle cx="12" cy="12" r="1.5"></circle>
-            <circle cx="12" cy="19" r="1.5"></circle>
-          </svg>
-          <span class="btn-label-desktop">بیشتر</span>
-        </button>
-
-        <div id="tools-popover" class="popover-menu" popover="auto" aria-label="ابزارهای فرم">
-          <button type="button" class="popover-item" data-action="open-draft">
-            <span>ذخیره یا بازیابی پیش‌نویس (فایل)</span>
-          </button>
-          <button type="button" class="popover-item" data-action="print-report">
-            <span>چاپ یا ذخیره PDF گزارش</span>
-          </button>
-          <button type="button" class="popover-item" data-action="go-review">
-            <span>رفتن مستقیم به جمع‌بندی و ارسال</span>
-          </button>
-          <hr class="popover-sep">
-          <button type="button" class="popover-item is-danger" data-action="open-reset">
-            <span>پاک کردن همه پاسخ‌ها</span>
-          </button>
-        </div>
-      </div>
+      <div class="topbar-counter" id="topbar-counter" aria-live="polite"></div>
     </div>
-
-    <div class="header-progress" aria-hidden="true">
-      <div class="header-progress-fill" id="header-progress-fill"></div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
     </div>
   </header>
 
-  <main id="main-content" class="container">
-    <!-- هشدار ملایم برای مرورگر داخلی اپ‌ها (مثل اینستاگرام/تلگرام) -->
-    <aside class="notice-banner" id="webview-notice" hidden>
-      <div class="notice-body">
-        <strong>نکته برای از دست نرفتن پاسخ‌ها:</strong>
-        <span>به‌نظر می‌رسد این لینک را داخل مرورگر یک اپلیکیشن (مثل اینستاگرام یا تلگرام) باز کرده‌اید. برای اینکه ذخیره خودکار همیشه مطمئن بماند، بهتر است از منوی بالای صفحه گزینه «باز کردن در مرورگر اصلی (Chrome / Safari)» را بزنید.</span>
-      </div>
-      <button type="button" class="btn-ghost btn-compact" id="btn-dismiss-webview" aria-label="بستن این پیام">متوجه شدم</button>
+  <main id="stage" class="stage">
+    <!-- هشدار کوتاه فقط برای مرورگر داخلی اینستاگرام/تلگرام -->
+    <aside class="mini-notice" id="webview-notice" hidden>
+      <span>برای مطمئن ماندن ذخیره خودکار، بهتر است این صفحه را در مرورگر اصلی (Chrome یا Safari) باز کنید.</span>
+      <button type="button" class="text-btn" id="btn-dismiss-webview">بستن</button>
     </aside>
 
-    <!-- کارت خوش‌آمد کوتاه فقط بالای مرحله اول یا در نمای همه -->
-    <section class="intro-card" id="intro-card" aria-labelledby="intro-heading">
-      <div class="intro-main">
-        <h2 id="intro-heading">بگویید دوست دارید سایت شما چه امکاناتی داشته باشد</h2>
-        <p>
-          این فرم فقط <strong>۵ مرحله خیلی کوتاه</strong> دارد و برای پر کردنش هیچ نیاز نیست اصطلاحات طراحی سایت را بدانید.
-          هرجا مطمئن نبودید گزینه «نمی‌دانم» را بزنید یا خالی بگذارید؛ تمام انتخاب‌هایتان <strong>به‌صورت خودکار ذخیره می‌شوند</strong>.
-        </p>
+    <!-- کارت خوش‌آمد خیلی کوتاه -->
+    <section class="card welcome-card" id="welcome-view" hidden aria-labelledby="welcome-heading">
+      <div class="welcome-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
       </div>
-      <div class="impact-legend" aria-label="معنی برچسب پایه">
-        <span class="impact-tag impact-base">پایه</span>
-        <span class="legend-note">مواردی که این برچسب را دارند به‌طور پیش‌فرض روی سایت هستند.</span>
+      <h1 id="welcome-heading">چند سؤال ساده درباره سایت شما</h1>
+      <p>هر سؤال روی یک کارت جدا می‌آید تا راحت و سریع جواب بدهید. همه انتخاب‌ها خودکار ذخیره می‌شوند.</p>
+      <div class="welcome-meta">
+        <span class="base-pill">پایه</span>
+        <span>فقط مواردی که این برچسب را دارند به‌طور پیش‌فرض روی سایت هستند.</span>
       </div>
+      <button type="button" class="btn-primary btn-start" id="btn-start">شروع کنیم</button>
     </section>
 
-    <!-- نوار مراحل (حالت مرحله‌ای) -->
-    <nav class="stepper-wrap" id="stepper-wrap" aria-label="مراحل تکمیل فرم">
-      <div class="stepper-meta">
-        <span id="stepper-label">مرحله ۱ از ۵</span>
-        <span class="stepper-stats" id="stepper-stats">۰ مورد انتخاب شده</span>
-      </div>
-      <progress id="form-progress" class="sr-progress" value="1" max="5">مرحله ۱ از ۵</progress>
-      <div class="stepper-scroll" role="region" aria-label="فهرست قابل اسکرول مراحل" tabindex="0">
-        <ol class="stepper-list" id="stepper-list"></ol>
-      </div>
-    </nav>
-
-    <!-- فرم اصلی (اشتراکی بین حالت مرحله‌ای و حالت همه بخش‌ها) -->
-    <form id="brief-form" novalidate aria-labelledby="active-step-heading">
-      <!-- نمای مرحله‌ای -->
-      <div id="wizard-container"></div>
-
-      <!-- نمای همه بخش‌ها یکجا (چک‌لیست کامل شماره‌گذاری‌شده) -->
-      <section id="all-view-container" hidden aria-label="نمای کامل تمام بخش‌ها و شماره‌ها">
-        <div class="all-view-controls">
-          <search class="search-box">
-            <label for="checklist-search" class="visually-hidden">جستجو در کل موارد چک‌لیست</label>
-            <input type="search" id="checklist-search" placeholder="جستجو در کل موارد (مثلاً: پیامک، آهنگ، کتاب، دامنه...)" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
-            <button type="button" class="btn-ghost btn-compact" id="btn-clear-search" hidden>پاک</button>
-          </search>
-          <div class="all-view-actions">
-            <span class="search-count" id="all-view-count"></span>
-            <button type="button" class="btn-outline btn-compact" id="btn-toggle-all-sections" aria-expanded="true">بستن همه بخش‌ها</button>
-          </div>
-        </div>
-        <div id="all-view-accordion" class="accordion"></div>
+    <!-- کارت فعال (یک سؤال در هر لحظه) -->
+    <form id="card-form" class="card-form" hidden novalidate>
+      <section class="card question-card" id="question-card" aria-live="polite">
+        <div id="question-slot"></div>
       </section>
     </form>
 
-    <!-- پنل جمع‌بندی و ارسال (نمایش در مرحله آخر یا از دکمه مستقیم) -->
-    <section id="review-panel" class="review-panel" hidden aria-labelledby="review-heading">
-      <div class="review-header">
-        <h2 id="review-heading" tabindex="-1">جمع‌بندی انتخاب‌های شما و ارسال گزارش</h2>
-        <p>
-          عالی! قبل از ارسال می‌توانید انتخاب‌هایتان را مرور کنید. نیازی نیست همه سؤال‌ها پر شده باشند — هرچه در ذهن دارید را همین‌جا بفرستید کافی است.
-        </p>
+    <!-- کارت پایان، خلاصه و ارسال -->
+    <section class="card summary-card" id="summary-view" hidden aria-labelledby="summary-heading">
+      <div class="summary-head">
+        <div class="done-badge" aria-hidden="true">✓</div>
+        <h1 id="summary-heading" tabindex="-1">ممنون! این خلاصه انتخاب‌های شماست</h1>
+        <p>روی دکمه زیر بزنید و متن را در واتساپ یا تلگرام برای من بفرستید.</p>
       </div>
 
-      <div class="review-stats-grid" id="review-stats-grid"></div>
+      <div class="send-stack">
+        <button type="button" class="btn-primary btn-copy-main" id="btn-copy">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>کپی متن برای ارسال در واتساپ / تلگرام</span>
+        </button>
 
-      <!-- دکمه‌های اصلی ارسال و دانلود -->
-      <div class="export-card">
-        <h3>پاسخ‌هایتان را به یکی از این روش‌های راحت برایم بفرستید</h3>
-        <div class="export-actions">
-          <button type="button" class="btn-primary btn-lg" id="btn-copy-summary">
-            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-            <span>کپی متن کامل (برای واتساپ / تلگرام / ایتا)</span>
-          </button>
-
-          <button type="button" class="btn-secondary btn-lg" id="btn-share-summary">
-            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="18" cy="5" r="3"></circle>
-              <circle cx="6" cy="12" r="3"></circle>
-              <circle cx="18" cy="19" r="3"></circle>
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-            </svg>
-            <span>اشتراک‌گذاری مستقیم</span>
-          </button>
-
-          <button type="button" class="btn-outline" id="btn-download-txt">
-            <span>دانلود گزارش متنی (.txt)</span>
-          </button>
-
-          <button type="button" class="btn-outline" id="btn-print-pdf">
-            <span>چاپ یا ذخیره PDF</span>
-          </button>
-
-          <button type="button" class="btn-outline" id="btn-download-json">
-            <span>دانلود فایل پشتیبان / پاسخ (.json)</span>
-          </button>
-
-          <button type="button" class="btn-primary" id="btn-send-endpoint" hidden>
-            <span>ارسال مستقیم پاسخ</span>
-          </button>
+        <div class="secondary-actions">
+          <button type="button" class="btn-soft" id="btn-share">اشتراک‌گذاری مستقیم</button>
+          <button type="button" class="btn-soft" id="btn-txt">دانلود فایل متنی</button>
+          <button type="button" class="btn-soft" id="btn-pdf">ذخیره PDF</button>
         </div>
 
-        <p class="export-hint" id="export-feedback" role="status" aria-live="polite">
-          ساده‌ترین راه: دکمه سبز «کپی متن کامل» را بزنید و در چت واتساپ یا تلگرام برای من ارسال (Paste) کنید.
-        </p>
+        <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite" hidden></p>
       </div>
 
-      <!-- پیش‌نمایش گزارش -->
-      <div class="summary-preview-card">
-        <div class="summary-preview-head">
-          <h3>پیش‌نمایش گزارش انتخاب‌های شما</h3>
-        </div>
-        <div id="summary-preview-body" class="summary-preview-body"></div>
+      <div class="answers-list" id="answers-list"></div>
+
+      <div class="summary-footer">
+        <button type="button" class="text-btn" id="btn-back-to-last">برگشت به آخرین سؤال</button>
+        <button type="button" class="text-btn is-danger" id="btn-open-reset">پاک کردن و شروع دوباره</button>
       </div>
     </section>
   </main>
 
-  <!-- نوار ناوبری پایین صفحه (حالت مرحله‌ای) -->
-  <footer class="bottom-nav" id="bottom-nav">
-    <div class="bottom-nav-inner">
-      <button type="button" class="btn-outline" id="btn-prev" enterkeyhint="previous">مرحله قبلی</button>
-      <div class="bottom-nav-center" id="bottom-nav-center">مرحله ۱ از ۵</div>
-      <button type="button" class="btn-primary" id="btn-next" enterkeyhint="next">مرحله بعدی</button>
+  <!-- نوار پایین ساده هنگام پاسخ به کارت‌ها -->
+  <footer class="bottom-bar" id="bottom-bar" hidden>
+    <div class="bottom-bar-inner">
+      <button type="button" class="btn-ghost" id="btn-prev">→ قبلی</button>
+      <div class="bottom-hint" id="bottom-hint"></div>
+      <button type="button" class="btn-primary" id="btn-next">ادامه ←</button>
     </div>
   </footer>
 
-  <!-- ظرف اختصاصی نسخه چاپی / PDF -->
+  <!-- نسخه چاپی / PDF -->
   <section id="print-report" class="print-only" aria-hidden="true"></section>
 
-  <!-- دیالوگ تأیید پاک کردن فرم -->
-  <dialog id="reset-dialog" class="app-dialog" aria-labelledby="reset-dialog-title">
-    <h2 id="reset-dialog-title">همه پاسخ‌ها پاک شوند؟</h2>
-    <p>تمام مواردی که تا الان در این مرورگر انتخاب کرده‌اید حذف می‌شوند و قابل بازگشت نیستند. اگر ممکن است دوباره لازمشان داشته باشید، اول یک فایل پشتیبان ذخیره کنید.</p>
+  <!-- دیالوگ تأیید پاک کردن -->
+  <dialog id="reset-dialog" class="app-dialog" aria-labelledby="reset-title">
+    <h2 id="reset-title">همه انتخاب‌ها پاک شوند؟</h2>
+    <p>با تأیید، فرم از سؤال اول دوباره شروع می‌شود.</p>
     <form method="dialog" class="dialog-actions">
-      <button value="cancel" class="btn-primary" autofocus>انصراف، نگه دار</button>
-      <button value="backup" class="btn-outline">اول بکاپ بگیر</button>
+      <button value="cancel" class="btn-primary" autofocus>انصراف</button>
       <button value="confirm" class="btn-danger">بله، پاک کن</button>
     </form>
   </dialog>
 
-  <!-- دیالوگ ذخیره و بازیابی پیش‌نویس -->
-  <dialog id="draft-dialog" class="app-dialog" closedby="any" aria-labelledby="draft-dialog-title">
-    <h2 id="draft-dialog-title">ذخیره و بازیابی پیش‌نویس</h2>
-    <p>پاسخ‌های شما همین‌الان به‌صورت خودکار داخل همین مرورگر ذخیره می‌شوند. اگر می‌خواهید روی گوشی یا کامپیوتر دیگری ادامه دهید، می‌توانید فایل پشتیبان را دانلود کنید و آنجا بازیابی نمایید.</p>
-    <div class="draft-dialog-actions">
-      <button type="button" class="btn-primary" id="btn-dialog-download-draft">دانلود فایل پشتیبان (.json)</button>
-      <label class="btn-outline file-btn" for="input-restore-draft">
-        <span>بازیابی از فایل پشتیبان (.json)</span>
-        <input type="file" id="input-restore-draft" accept=".json,application/json" class="visually-hidden">
-      </label>
-    </div>
-    <p class="dialog-note" id="draft-dialog-status" role="status" aria-live="polite"></p>
-    <form method="dialog" class="dialog-actions">
-      <button value="close" class="btn-ghost" autofocus>بستن</button>
-    </form>
-  </dialog>
-
-  <!-- دیالوگ اشتراک‌گذاری (برای دسکتاپ یا گزارش طولانی) -->
-  <dialog id="share-dialog" class="app-dialog" closedby="any" aria-labelledby="share-dialog-title">
-    <h2 id="share-dialog-title">ارسال سریع گزارش</h2>
-    <p id="share-dialog-desc">می‌توانید متن گزارش را کپی کنید و در واتساپ، تلگرام، ایتا یا هر پیام‌رسان دیگری ارسال کنید، یا یکی از گزینه‌های زیر را بزنید.</p>
-    <div class="draft-dialog-actions">
-      <button type="button" class="btn-primary" id="btn-share-copy">کپی کامل متن گزارش</button>
-      <a class="btn-outline" id="link-share-whatsapp" href="#" target="_blank" rel="noopener noreferrer">باز کردن در واتساپ</a>
-      <a class="btn-outline" id="link-share-telegram" href="#" target="_blank" rel="noopener noreferrer">باز کردن در تلگرام</a>
-      <button type="button" class="btn-outline" id="btn-share-txt">دانلود فایل متنی (.txt)</button>
+  <!-- دیالوگ اشتراک‌گذاری دسکتاپ -->
+  <dialog id="share-dialog" class="app-dialog" closedby="any" aria-labelledby="share-title">
+    <h2 id="share-title">ارسال سریع گزارش</h2>
+    <p id="share-desc">متن را کپی کنید و در پیام‌رسان بفرستید، یا مستقیم باز کنید:</p>
+    <div class="share-links">
+      <button type="button" class="btn-primary" id="btn-share-copy">کپی متن کامل</button>
+      <a class="btn-soft" id="link-whatsapp" href="#" target="_blank" rel="noopener noreferrer">باز کردن در واتساپ</a>
+      <a class="btn-soft" id="link-telegram" href="#" target="_blank" rel="noopener noreferrer">باز کردن در تلگرام</a>
     </div>
     <form method="dialog" class="dialog-actions">
       <button value="close" class="btn-ghost" autofocus>بستن</button>
     </form>
   </dialog>
 
-  <!-- اعلامگر صفحه‌خوان -->
-  <div id="aria-announcer" class="visually-hidden" aria-live="polite"></div>
-
-  <!-- اعلان غیرمزاحم (Top Layer Popover) -->
-  <div role="region" aria-label="اعلان‌های سیستم" class="toast-region">
-    <div id="app-toast" class="toast" popover="manual">
-      <span id="app-toast-text"></span>
-      <button type="button" class="toast-close" popovertarget="app-toast" popovertargetaction="hide" aria-label="بستن اعلان">×</button>
-    </div>
+  <!-- اعلان کوتاه غیرمزاحم -->
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toast-text"></span>
+    <button type="button" class="toast-close" popovertarget="toast" popovertargetaction="hide" aria-label="بستن">×</button>
   </div>
 
   <script src="schema.js" defer></script>
