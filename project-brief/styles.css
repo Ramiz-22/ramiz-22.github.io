@@ -266,7 +266,7 @@ a {
 }
 
 .welcome-card > p {
-  max-inline-size: 42ch;
+  max-inline-size: 46ch;
   font-size: 0.96rem;
   color: var(--ink-muted);
 }
@@ -277,11 +277,13 @@ a {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.45rem 0.85rem;
-  border-radius: 999px;
+  padding: 0.55rem 0.95rem;
+  border-radius: 14px;
   background: var(--surface-soft);
-  font-size: 0.8rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
   color: var(--ink-subtle);
+  max-inline-size: 48ch;
 }
 
 .btn-start {
@@ -324,7 +326,7 @@ a {
 }
 
 .q-help {
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   color: var(--ink-subtle);
   margin-block-end: 0.45rem;
 }
@@ -442,16 +444,16 @@ a {
 }
 
 .opt-label {
-  font-size: 0.96rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--ink);
-  line-height: 1.48;
+  line-height: 1.5;
 }
 
 .opt-desc {
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   color: var(--ink-subtle);
-  line-height: 1.45;
+  line-height: 1.48;
 }
 
 .base-pill {

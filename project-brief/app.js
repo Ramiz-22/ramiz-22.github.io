@@ -25,7 +25,8 @@
   }
 
   const EXCLUSIVE_OPTIONS = {
-    required_pages: 'base_only'
+    required_pages: 'base_only',
+    protection_level: 'suggest'
   };
 
   let state = {};
@@ -132,7 +133,7 @@
       localStorage.removeItem('__brief_probe__');
     } catch {
       storageOk = false;
-      el.saveText.textContent = 'ذخیره خودکار مسدود است';
+      el.saveText.textContent = 'ذخیره خودکار فعال نیست';
       return;
     }
 
@@ -338,7 +339,7 @@
     // وضعیت نوار پایین
     const isLast = idx === total - 1;
     const answered = isFieldAnswered(field);
-    el.btnPrev.textContent = idx === 0 ? '→ شروع' : '→ قبلی';
+    el.btnPrev.textContent = idx === 0 ? '→ صفحه اول' : '→ قبلی';
     el.btnNext.textContent = isLast
       ? 'مشاهده خلاصه و ارسال'
       : (answered ? 'ادامه ←' : 'رد شدن ←');
@@ -442,7 +443,7 @@
     const ok = await copySafe(buildReportText());
     el.copyFeedback.hidden = false;
     if (ok) {
-      el.copyFeedback.textContent = '✓ متن کپی شد! حالا وارد واتساپ یا تلگرام شوید و آن را بفرستید (Paste).';
+      el.copyFeedback.textContent = '✓ متن کپی شد! حالا وارد واتساپ یا تلگرام شوید، در کادر پیام بچسبانید (Paste) و بفرستید.';
       showToast('متن کپی شد');
     } else {
       el.copyFeedback.textContent = 'کپی خودکار انجام نشد؛ می‌توانید از «دانلود فایل متنی» استفاده کنید.';
@@ -532,7 +533,7 @@
       autoAdvanceTimer = setTimeout(() => {
         autoAdvanceTimer = null;
         goNext();
-      }, 320);
+      }, 480);
     } else {
       state[fid] = ctrl.value;
       saveState();
